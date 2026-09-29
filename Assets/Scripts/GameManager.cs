@@ -100,6 +100,10 @@ public class GameManager : MonoBehaviour
     public const int TROPICALNORTH = HEIGHT - 30; //30
     public const int TROPICALSOUTH = 30;
 
+    [SerializeField]
+    private ProductData[] productData;
+    public ProductData[] ProductData { get { return productData; } }
+
     public static GameManager instance;
 
     void Awake()
