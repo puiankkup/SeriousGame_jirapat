@@ -128,24 +128,6 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
         return yieldObj;
     }
 
-    private void SetupParentSpacing(int n)
-    {
-        if (n <= 1)
-            return;
-
-        HorizontalLayoutGroup layout = yieldParent.GetComponent<HorizontalLayoutGroup>();
-        //100 is Icon width
-        //256 is Parent width
-        int totalWidth = 100 * n;
-        int excessWidth = totalWidth - 256;
-
-        if (excessWidth <= 0)
-            return;
-
-        int result = excessWidth / (n - 1);
-        layout.spacing = -result;
-    }
-
     public void GenerateYieldIcons(int id)
     {
         yieldText.text = actualYield[id].ToString();
@@ -156,15 +138,12 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
             GameObject iconobj = GenerateYieldIcon(id);
             yieldIconList.Add(iconobj);
         }
-        SetupParentSpacing(actualYield[id]);
+        uiMgr.SetupParentSpacing(actualYield[id], yieldParent, 64, 250);
     }
 
     public void AdjustActualYieldAndAccumulate()
     {
-        //Formula to Adjust NormalYield *
-
-        //convert normal Yield to actual yield
-        actualYield[hex.YieldID] = normalYield[hex.YieldID];
+        ConvertNormalToActualYield(hex.YieldID);
 
         //accumulate actual yield to total production
         gameMgr.CurTown.ResourceThisTurn[hex.YieldID] += actualYield[hex.YieldID];
@@ -192,6 +171,9 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
         yieldText.gameObject.SetActive(false);
 
         ReduceTownYield();
+
+        if (hex.YieldID == 0)
+            uiMgr.UpdateTotalFoodIcons();
     }
 
     private void SetupNormalYield()
@@ -223,5 +205,17 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
     {
         hex.YieldID = i;
         AdjustActualYieldAndAccumulate();
+    }
+
+    public void ConvertNormalToActualYield(int id)
+    {
+        if (hex.YieldID == -1)
+            return;
+
+        //Formula to Adjust NormalYield *
+
+
+        //convert normal Yield to actual yield
+        actualYield[id] = normalYield[id];
     }
 }

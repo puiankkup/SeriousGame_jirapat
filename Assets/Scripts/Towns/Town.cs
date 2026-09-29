@@ -48,6 +48,10 @@ public class Town : MonoBehaviour
     public int BellNum { get { return bellNum; } set { bellNum = value; } }
 
     [SerializeField]
+    private int[] totalYieldThisTurn = new int[16];
+    public int[] TotalYieldThisTurn { get { return totalYieldThisTurn; } set { totalYieldThisTurn = value; } }
+
+    [SerializeField]
     protected GameManager gameManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
