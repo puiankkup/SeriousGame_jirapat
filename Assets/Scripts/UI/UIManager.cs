@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class UIManager : MonoBehaviour
 {
@@ -26,6 +27,21 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private List<GameObject> allUnitDrags;
     public List<GameObject> AllUnitDrags { get { return allUnitDrags; } set { allUnitDrags = value; } }
+
+    [SerializeField]
+    private TerrainSlot currentSlot;
+
+    [SerializeField]
+    private GameObject blockImage;
+
+    [SerializeField]
+    private GameObject professionPanel;
+
+    [SerializeField]
+    private TMP_Text labelQuestionText;
+
+    [SerializeField]
+    private TMP_Text[] btnYieldTexts;
 
     public static UIManager instance;
 
@@ -158,5 +174,50 @@ public class UIManager : MonoBehaviour
 
             terrainSlot.RemoveYieldIcons();
         }
+    }
+
+    public void UpdateLabelQuestionText()
+    {
+        if (currentSlot == null)
+            return;
+
+        string s = string.Format("Select a profession for {0}", currentSlot.Hex.Labor.UnitName);
+        labelQuestionText.text = s;
+    }
+
+    public void UpdateButtonTextsYield()
+    {
+        if (currentSlot == null)
+            return;
+
+        for (int i = 0; i < btnYieldTexts.Length; i++)
+        {
+            string s = string.Format("{0} {1}",
+                currentSlot.NormalYield[i], GameManager.instance.ProductData[i].productName);
+
+            btnYieldTexts[i].text = s;
+        }
+    }
+
+    public void SelectProfession(TerrainSlot slot)
+    {
+        currentSlot = slot;
+
+        UpdateLabelQuestionText();
+        UpdateButtonTextsYield();
+
+        blockImage.SetActive(true);
+        professionPanel.SetActive(true);
+    }
+
+    public void SelectYield(int i)//Link to Select Profession Button on UI
+    {
+        Debug.Log($"Select: {i}");
+
+        if (currentSlot != null)
+            currentSlot.SelectYield(i);
+
+        blockImage.SetActive(false);
+        professionPanel.SetActive(false);
     }
 }
