@@ -146,7 +146,7 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
         ConvertNormalToActualYield(hex.YieldID);
 
         //accumulate actual yield to total production
-        gameMgr.CurTown.ResourceThisTurn[hex.YieldID] += actualYield[hex.YieldID];
+        gameMgr.CurTown.TotalYieldThisTurn[hex.YieldID] += actualYield[hex.YieldID];
 
         //generate all yield icons in one hex
         GenerateYieldIcons(hex.YieldID);
@@ -156,7 +156,7 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
     {
         if (hex.YieldID != -1)
         {
-            gameMgr.CurTown.ResourceThisTurn[hex.YieldID] -= actualYield[hex.YieldID];
+            gameMgr.CurTown.TotalYieldThisTurn[hex.YieldID] -= actualYield[hex.YieldID];
             actualYield[hex.YieldID] = 0;
         }
     }

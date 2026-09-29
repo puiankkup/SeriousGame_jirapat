@@ -36,8 +36,8 @@ public class Town : MonoBehaviour
     public int[] Warehouse { get { return warehouse; } set { warehouse = value; } }
 
     [SerializeField]
-    private int[] resourceThisTurn = new int[16]; //no. of all resource production this turn
-    public int[] ResourceThisTurn { get { return resourceThisTurn; } set { resourceThisTurn = value; } }
+    private int[] totalYieldThisTurn = new int[16]; //no. of all resource production this turn
+    public int[] TotalYieldThisTurn { get { return totalYieldThisTurn; } set { totalYieldThisTurn = value; } }
 
     [SerializeField]
     private int crossNum; //no. of crosses produced in this turn
@@ -46,10 +46,6 @@ public class Town : MonoBehaviour
     [SerializeField]
     private int bellNum; //no. of bells produced in this turn
     public int BellNum { get { return bellNum; } set { bellNum = value; } }
-
-    [SerializeField]
-    private int[] totalYieldThisTurn = new int[16];
-    public int[] TotalYieldThisTurn { get { return totalYieldThisTurn; } set { totalYieldThisTurn = value; } }
 
     [SerializeField]
     protected GameManager gameManager;
