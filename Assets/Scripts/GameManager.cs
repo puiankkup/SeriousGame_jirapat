@@ -191,7 +191,7 @@ public class GameManager : MonoBehaviour
 
     public void SelectPlayerFaction()
     {
-        int i = 3; //Netherland
+        int i = Settings.playerNationId;
         playerFaction = factions[i];
     }
 
