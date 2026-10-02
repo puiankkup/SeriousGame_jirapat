@@ -7212,6 +7212,7 @@ MonoBehaviour:
   currentShipIcon: {fileID: 0}
   shipInPortPrefab: {fileID: 2055431650730205842, guid: 80903a196d8010c498fe341126bb8c8d, type: 3}
   portShipsParent: {fileID: 1720528043}
+  stockDragPrefab: {fileID: 4915109223450017566, guid: b6fe496a63f53b842a13a1c424852564, type: 3}
 --- !u!1001 &1473725904
 PrefabInstance:
   m_ObjectHideFlags: 0

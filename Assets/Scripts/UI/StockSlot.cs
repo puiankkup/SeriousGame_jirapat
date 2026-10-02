@@ -24,6 +24,9 @@ public class StockSlot : MonoBehaviour
     public Image Image { get { return image; } }
 
     [SerializeField]
+    private StockDrag stockDrag;
+
+    [SerializeField]
     private UIManager uiMgr;
 
     void Awake()
@@ -52,6 +55,11 @@ public class StockSlot : MonoBehaviour
         quantity = town.Warehouse[productId];
         stockText.text = quantity.ToString();
         image.sprite = s;
+
+        if (stockDrag == null)
+        {
+            stockDrag = GenerateStockDrag(productId, this);
+        }
     }
 
     public void UpdateStockText()
@@ -64,5 +72,24 @@ public class StockSlot : MonoBehaviour
         town.Warehouse[productId] += n;
         quantity = town.Warehouse[productId];
         stockText.text = quantity.ToString();
+    }
+
+    public StockDrag GenerateStockDrag(int id, StockSlot slot)
+    {
+        //Debug.Log($"Generate Cargo Init:{id}");
+
+        GameObject stockDragObj =
+            Instantiate(uiMgr.StockDragPrefab, slot.Image.transform.position, Quaternion.identity, slot.transform);
+
+        StockDrag stockDrag = stockDragObj.GetComponent<StockDrag>();
+        stockDrag.StockDragInit(slot);
+
+        return stockDrag;
+    }
+
+    public void ToggleRayCastStockDrag(bool flag)
+    {
+        if (stockDrag != null)
+            stockDrag.Image.raycastTarget = flag;
     }
 }

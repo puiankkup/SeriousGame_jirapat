@@ -72,6 +72,10 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private GameObject portShipsParent;
 
+    [SerializeField]
+    private GameObject stockDragPrefab;
+    public GameObject StockDragPrefab { get { return stockDragPrefab; } }
+
     public static UIManager instance;
 
     void Awake()
@@ -168,6 +172,8 @@ public class UIManager : MonoBehaviour
             DestroyOldUnitDrag();
             RemoveAllYieldIcons();
             HideUnitWorkInTown(GameManager.instance.CurTown.CurHex);
+            DestroyAllShipIcons();
+            DisableAllCargoSlots(cargoSlots);
         }
         townPanel.SetActive(show);
     }
@@ -359,6 +365,23 @@ public class UIManager : MonoBehaviour
 
                 break;
             }
+        }
+    }
+
+    private void DestroyAllShipIcons()
+    {
+        foreach (GameObject obj in allShipIcons)
+        {
+            Destroy(obj);
+        }
+        allShipIcons.Clear();
+    }
+
+    private void DisableAllCargoSlots(CargoSlot[] cargoSlots)
+    {
+        foreach (CargoSlot slot in cargoSlots)
+        {
+            slot.gameObject.SetActive(false);
         }
     }
 }
