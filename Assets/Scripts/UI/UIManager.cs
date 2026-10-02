@@ -58,7 +58,7 @@ public class UIManager : MonoBehaviour
 
     public static UIManager instance;
 
-    private void Awake()
+    void Awake()
     {
         instance = this;
     }
@@ -66,21 +66,13 @@ public class UIManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        PrepareStockSlots();
+        
     }
 
     // Update is called once per frame
     void Update()
     {
         
-    }
-
-    private void PrepareStockSlots()
-    {
-        for (int i = 0; i < stockSlots.Length; i++)
-        {
-            stockSlots[i].slotInit(this, GameManager.instance.ProductData[i].icons[0]);
-        }
     }
 
     public void SetupHexSlots(Hex centerHex, Hex[] aroundHexes)
@@ -304,7 +296,7 @@ public class UIManager : MonoBehaviour
     {
         for (int i = 0; i < stockSlots.Length; i++)
         {
-            stockSlots[i].stockInit(i, hex.Town);
+            stockSlots[i].stockInit(i, hex.Town, GameManager.instance.ProductData[i].icons[0]);
         }
     }
 }

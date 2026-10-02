@@ -26,6 +26,11 @@ public class StockSlot : MonoBehaviour
     [SerializeField]
     private UIManager uiMgr;
 
+    void Awake()
+    {
+        uiMgr = UIManager.instance;
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -38,13 +43,7 @@ public class StockSlot : MonoBehaviour
         
     }
 
-    public void slotInit(UIManager uiManager, Sprite s)
-    {
-        uiMgr = uiManager;
-        image.sprite = s;
-    }
-
-    public void stockInit(int i, Town t)
+    public void stockInit(int i, Town t, Sprite s)
     {
         //Debug.Log($"stock Init:{i}");
 
@@ -52,6 +51,7 @@ public class StockSlot : MonoBehaviour
         productId = i;
         quantity = town.Warehouse[productId];
         stockText.text = quantity.ToString();
+        image.sprite = s;
     }
 
     public void UpdateStockText()
