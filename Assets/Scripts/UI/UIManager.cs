@@ -56,6 +56,19 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private StockSlot[] stockSlots;
 
+    [SerializeField]
+    private List<GameObject> allShipIcons;
+    public List<GameObject> AllShipIcons { get { return allShipIcons; } set { allShipIcons = value; } }
+
+    [SerializeField]
+    private ShipInPort currentShipIcon; //current ship icon a player has selected
+
+    [SerializeField]
+    private GameObject shipInPortPrefab;
+
+    [SerializeField]
+    private GameObject portShipsParent;
+
     public static UIManager instance;
 
     void Awake()
@@ -164,6 +177,7 @@ public class UIManager : MonoBehaviour
         SetupYieldInTerrain();
         UpdateTotalFoodIcons();
         SetupStockSlots(curHex);
+        SetupShipsInPort(curHex);
     }
 
     private void SetupYieldInTerrain()
@@ -297,6 +311,21 @@ public class UIManager : MonoBehaviour
         for (int i = 0; i < stockSlots.Length; i++)
         {
             stockSlots[i].stockInit(i, hex.Town, GameManager.instance.ProductData[i].icons[0]);
+        }
+    }
+
+    private void SetupShipsInPort(Hex hex)
+    {
+        foreach (Unit unit in hex.UnitsInHex)
+        {
+            if (unit.UnitType == UnitType.Naval)
+            {
+                GameObject unitObj = Instantiate(shipInPortPrefab, portShipsParent.transform);
+                allShipIcons.Add(unitObj);
+
+                ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
+                shipIcon.UnitInit((NavalUnit)unit);
+            }
         }
     }
 }

@@ -56,7 +56,13 @@ public class NavalUnit : Unit
 
         if (targetHex.HexType != HexType.Ocean)
         {
-            StayOnHex(curHex);
+            if (targetHex.HasTown)
+            {
+                if (targetHex.Town.Faction != gameMgr.PlayerFaction)
+                    StayOnHex(curHex);
+            }
+            else //No Town
+                StayOnHex(curHex);
         }
     }
 
