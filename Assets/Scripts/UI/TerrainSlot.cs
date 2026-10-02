@@ -141,15 +141,18 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
         uiMgr.SetupParentSpacing(actualYield[id], yieldParent, 64, 250);
     }
 
-    public void AdjustActualYieldAndAccumulate()
+    public void AdjustActualYield()
     {
         ConvertNormalToActualYield(hex.YieldID);
 
-        //accumulate actual yield to total production
-        gameMgr.CurTown.TotalYieldThisTurn[hex.YieldID] += actualYield[hex.YieldID];
-
         //generate all yield icons in one hex
         GenerateYieldIcons(hex.YieldID);
+    }
+
+    private void Accumulate()
+    {
+        //accumulate actual yield to total production
+        gameMgr.CurTown.TotalYieldThisTurn[hex.YieldID] += actualYield[hex.YieldID];
     }
 
     public void ReduceTownYield()
@@ -169,8 +172,6 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
         }
         yieldIconList.Clear();
         yieldText.gameObject.SetActive(false);
-
-        ReduceTownYield();
 
         if (hex.YieldID == 0)
             uiMgr.UpdateTotalFoodIcons();
@@ -204,7 +205,8 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
     public void SelectYield(int i)
     {
         hex.YieldID = i;
-        AdjustActualYieldAndAccumulate();
+        AdjustActualYield();
+        Accumulate();
     }
 
     public void ConvertNormalToActualYield(int id)

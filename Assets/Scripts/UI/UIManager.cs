@@ -53,6 +53,9 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private List<GameObject> foodIconList = new List<GameObject>();
 
+    [SerializeField]
+    private StockSlot[] stockSlots;
+
     public static UIManager instance;
 
     private void Awake()
@@ -63,7 +66,7 @@ public class UIManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        PrepareStockSlots();
     }
 
     // Update is called once per frame
@@ -72,13 +75,23 @@ public class UIManager : MonoBehaviour
         
     }
 
+    private void PrepareStockSlots()
+    {
+        for (int i = 0; i < stockSlots.Length; i++)
+        {
+            stockSlots[i].slotInit(this, GameManager.instance.ProductData[i].icons[0]);
+        }
+    }
+
     public void SetupHexSlots(Hex centerHex, Hex[] aroundHexes)
     {
         centerSlot.HexSlotInit(centerHex);
 
         //Setup auto Food production on CenterSlot
-        centerSlot.Hex.YieldID = 0; //Food
-        centerSlot.AdjustActualYieldAndAccumulate();
+        if (centerSlot.Hex.YieldID == -1)
+            centerSlot.SelectYield(0); //Change to Food
+        else
+            centerSlot.AdjustActualYield(); //Already Food
 
         for (int i = 0; i < areaSlots.Length; i++)
         {
@@ -158,6 +171,7 @@ public class UIManager : MonoBehaviour
         SetupUnitDragWorkingInTerrain();
         SetupYieldInTerrain();
         UpdateTotalFoodIcons();
+        SetupStockSlots(curHex);
     }
 
     private void SetupYieldInTerrain()
@@ -169,7 +183,7 @@ public class UIManager : MonoBehaviour
 
             if (terrainSlot.Hex.Labor != null && terrainSlot.Hex.YieldID != -1)
             {
-                terrainSlot.AdjustActualYieldAndAccumulate();
+                terrainSlot.AdjustActualYield();
             }
         }
     }
@@ -278,5 +292,19 @@ public class UIManager : MonoBehaviour
             foodIconList.Add(iconobj);
         }
         SetupParentSpacing(GameManager.instance.CurTown.TotalYieldThisTurn[0], foodParent, 64, 300);
+    }
+
+    public void CheckActiveUIPanel()
+    {
+        if (townPanel.activeInHierarchy)
+            ToggleTownPanel(false);
+    }
+
+    public void SetupStockSlots(Hex hex)
+    {
+        for (int i = 0; i < stockSlots.Length; i++)
+        {
+            stockSlots[i].stockInit(i, hex.Town);
+        }
     }
 }
