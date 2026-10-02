@@ -57,6 +57,9 @@ public class UIManager : MonoBehaviour
     private StockSlot[] stockSlots;
 
     [SerializeField]
+    private CargoSlot[] cargoSlots;
+
+    [SerializeField]
     private List<GameObject> allShipIcons;
     public List<GameObject> AllShipIcons { get { return allShipIcons; } set { allShipIcons = value; } }
 
@@ -178,6 +181,7 @@ public class UIManager : MonoBehaviour
         UpdateTotalFoodIcons();
         SetupStockSlots(curHex);
         SetupShipsInPort(curHex);
+        SetupShipsCargoSlot(curHex);
     }
 
     private void SetupYieldInTerrain()
@@ -325,6 +329,35 @@ public class UIManager : MonoBehaviour
 
                 ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
                 shipIcon.UnitInit((NavalUnit)unit);
+            }
+        }
+    }
+
+    public void SetupCargoSlot(NavalUnit ship)
+    {
+        for (int i = 0; i < cargoSlots.Length; i++)
+        {
+            if (i < ship.CargoHoldNum)
+            {
+                cargoSlots[i].gameObject.SetActive(true);
+                cargoSlots[i].SlotInit(ship, i);
+            }
+            else
+                cargoSlots[i].gameObject.SetActive(false);
+        }
+    }
+
+    private void SetupShipsCargoSlot(Hex hex)
+    {
+        foreach (Unit unit in hex.UnitsInHex)
+        {
+            if (unit.UnitType == UnitType.Naval)
+            {
+                //first ship
+                NavalUnit firstShip = unit.gameObject.GetComponent<NavalUnit>();
+                SetupCargoSlot(firstShip);
+
+                break;
             }
         }
     }

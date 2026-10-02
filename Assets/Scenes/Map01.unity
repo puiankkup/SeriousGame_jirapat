@@ -2337,6 +2337,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CargoSlot (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 8493901458697506459, guid: 732881353cb028748823c4b97107f35c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3565,6 +3569,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 748782205}
   m_CullTransparentMesh: 1
+--- !u!114 &750483930 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6811540517566062004, guid: 732881353cb028748823c4b97107f35c, type: 3}
+  m_PrefabInstance: {fileID: 531105383}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be2e3171e7d95148a878d66db61ce36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CargoSlot
 --- !u!1 &755120182
 GameObject:
   m_ObjectHideFlags: 0
@@ -3785,6 +3800,10 @@ PrefabInstance:
     - target: {fileID: 8493901458697506459, guid: 732881353cb028748823c4b97107f35c, type: 3}
       propertyPath: m_Name
       value: CargoSlot (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493901458697506459, guid: 732881353cb028748823c4b97107f35c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4085,6 +4104,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c91138c1cb7ea2c41b86be75c4a382ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Faction
+--- !u!114 &816618912 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6811540517566062004, guid: 732881353cb028748823c4b97107f35c, type: 3}
+  m_PrefabInstance: {fileID: 764195322}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be2e3171e7d95148a878d66db61ce36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CargoSlot
 --- !u!1 &914188585
 GameObject:
   m_ObjectHideFlags: 0
@@ -6011,6 +6041,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CargoSlot (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 8493901458697506459, guid: 732881353cb028748823c4b97107f35c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6021,6 +6055,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5817509979819718684, guid: 732881353cb028748823c4b97107f35c, type: 3}
   m_PrefabInstance: {fileID: 1279059408}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1279059410 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6811540517566062004, guid: 732881353cb028748823c4b97107f35c, type: 3}
+  m_PrefabInstance: {fileID: 1279059408}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be2e3171e7d95148a878d66db61ce36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CargoSlot
 --- !u!1001 &1300869141
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6105,6 +6150,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CargoSlot (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 8493901458697506459, guid: 732881353cb028748823c4b97107f35c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6115,6 +6164,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5817509979819718684, guid: 732881353cb028748823c4b97107f35c, type: 3}
   m_PrefabInstance: {fileID: 1300869141}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1300869143 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6811540517566062004, guid: 732881353cb028748823c4b97107f35c, type: 3}
+  m_PrefabInstance: {fileID: 1300869141}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be2e3171e7d95148a878d66db61ce36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CargoSlot
 --- !u!1001 &1315161663
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7141,6 +7201,13 @@ MonoBehaviour:
   - {fileID: 232655562}
   - {fileID: 567956747}
   - {fileID: 1900877187}
+  cargoSlots:
+  - {fileID: 748445927980456658}
+  - {fileID: 816618912}
+  - {fileID: 1925712636}
+  - {fileID: 1300869143}
+  - {fileID: 1279059410}
+  - {fileID: 750483930}
   allShipIcons: []
   currentShipIcon: {fileID: 0}
   shipInPortPrefab: {fileID: 2055431650730205842, guid: 80903a196d8010c498fe341126bb8c8d, type: 3}
@@ -9545,6 +9612,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CargoSlot (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8493901458697506459, guid: 732881353cb028748823c4b97107f35c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9555,6 +9626,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5817509979819718684, guid: 732881353cb028748823c4b97107f35c, type: 3}
   m_PrefabInstance: {fileID: 1925712634}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1925712636 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6811540517566062004, guid: 732881353cb028748823c4b97107f35c, type: 3}
+  m_PrefabInstance: {fileID: 1925712634}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be2e3171e7d95148a878d66db61ce36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CargoSlot
 --- !u!1001 &1948647073
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10882,6 +10964,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CargoSlot
       objectReference: {fileID: 0}
+    - target: {fileID: 8493901458697506459, guid: 732881353cb028748823c4b97107f35c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10892,6 +10978,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5817509979819718684, guid: 732881353cb028748823c4b97107f35c, type: 3}
   m_PrefabInstance: {fileID: 748445927980456656}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &748445927980456658 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6811540517566062004, guid: 732881353cb028748823c4b97107f35c, type: 3}
+  m_PrefabInstance: {fileID: 748445927980456656}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be2e3171e7d95148a878d66db61ce36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CargoSlot
 --- !u!1001 &3965211102256461314
 PrefabInstance:
   m_ObjectHideFlags: 0
