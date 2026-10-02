@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class StockDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
@@ -65,7 +66,7 @@ public class StockDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     public void OnDrag(PointerEventData eventData)
     {
         //Debug.Log("On Drag");
-        transform.position = Input.mousePosition;
+        transform.position = Mouse.current.position.value;
     }
 
     public void OnEndDrag(PointerEventData eventData)
