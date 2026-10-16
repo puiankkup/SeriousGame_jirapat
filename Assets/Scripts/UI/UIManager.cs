@@ -480,6 +480,8 @@ public class UIManager : MonoBehaviour
     {
         if (flag == false)
         {
+            DestroyAllShipsEuropeIcons();
+
             europePanel.SetActive(false);
             inEurope = false;
         }
@@ -488,6 +490,9 @@ public class UIManager : MonoBehaviour
             townPanel.SetActive(false);
             europePanel.SetActive(true);
             inEurope = true;
+
+            SetupShipsToEurope(EuropeManager.instance.ShipsToEurope);
+            SetupShipsInEurope(EuropeManager.instance.ShipsInEurope);
         }
     }
 
@@ -497,5 +502,49 @@ public class UIManager : MonoBehaviour
             ToggleEuropePanel(false);
         else
             ToggleEuropePanel(true);
+    }
+
+    private void SetupShipsToEurope(List<ShipInTransit> shipsToEU)
+    {
+        foreach (ShipInTransit shipInTransit in shipsToEU)
+        {
+            GameObject unitObj = Instantiate(shipInPortPrefab, toEuropeShipsParent.transform);
+            allShipToEuropeIcons.Add(unitObj);
+
+            ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
+            shipIcon.UnitInit(shipInTransit.Ship);
+            shipIcon.UpdateTurnText(shipInTransit.TurnLeft);
+        }
+    }
+
+    public void DestroyShipIcons(List<GameObject> shipList)
+    {
+        foreach (GameObject obj in shipList)
+        {
+            Destroy(obj);
+        }
+        shipList.Clear();
+    }
+
+    private void DestroyAllShipsEuropeIcons()
+    {
+        DestroyShipIcons(allShipToEuropeIcons);
+        DestroyShipIcons(allShipFromEuropeIcons);
+        DestroyShipIcons(allShipInEuropeIcons);
+    }
+
+    public void SetupShipsInEurope(List<NavalUnit> ships)
+    {
+        foreach (Unit unit in ships)
+        {
+            if (unit.UnitType == UnitType.Naval)
+            {
+                GameObject unitObj = Instantiate(shipInPortPrefab, europePortShipsParent.transform);
+                allShipInEuropeIcons.Add(unitObj);
+
+                ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
+                shipIcon.UnitInit((NavalUnit)unit);
+            }
+        }
     }
 }
