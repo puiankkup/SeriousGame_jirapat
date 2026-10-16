@@ -76,6 +76,10 @@ public class UIManager : MonoBehaviour
     private GameObject stockDragPrefab;
     public GameObject StockDragPrefab { get { return stockDragPrefab; } }
 
+    [SerializeField]
+    private GameObject cargoDragPrefab; //icon dragged from ship's cargo
+    public GameObject CargoDragPrefab { get { return cargoDragPrefab; } }
+
     public static UIManager instance;
 
     void Awake()
@@ -174,6 +178,7 @@ public class UIManager : MonoBehaviour
             HideUnitWorkInTown(GameManager.instance.CurTown.CurHex);
             DestroyAllShipIcons();
             DisableAllCargoSlots(cargoSlots);
+            DeleteAllCargoDragsInSlots();
         }
         townPanel.SetActive(show);
     }
@@ -382,6 +387,45 @@ public class UIManager : MonoBehaviour
         foreach (CargoSlot slot in cargoSlots)
         {
             slot.gameObject.SetActive(false);
+        }
+    }
+
+    public void ToggleStockDragRaycast(bool flag)
+    {
+        foreach (StockSlot slot in stockSlots)
+        {
+            slot.ToggleRayCastStockDrag(flag);
+        }
+    }
+
+    private void DeleteAllCargoDragsInSlots()
+    {
+        foreach (CargoSlot slot in cargoSlots)
+        {
+            if (slot.CargoDrag != null)
+            {
+                Destroy(slot.CargoDrag.gameObject);
+                slot.CargoDrag = null;
+            }
+        }
+    }
+
+    public void UpdateCargoSlots(NavalUnit ship) //Update icon in ship's hold
+    {
+        DeleteAllCargoDragsInSlots();
+
+        for (int i = 0; i < ship.CargoList.Count; i++)
+        {
+            GameObject cargoDragObj =
+                Instantiate(cargoDragPrefab, cargoSlots[i].transform.position, Quaternion.identity, cargoSlots[i].transform);
+
+            CargoDrag cargoDrag = cargoDragObj.GetComponent<CargoDrag>();
+            cargoSlots[i].CargoDrag = cargoDrag;
+
+            int productId = ship.CargoList[i].ProductID;
+            Sprite icon = GameManager.instance.ProductData[productId].icons[0];
+
+            cargoDrag.CargoDragInit(ship, icon, i);
         }
     }
 }
