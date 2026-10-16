@@ -136,6 +136,9 @@ public class GameManager : MonoBehaviour
 
         if (Keyboard.current.backspaceKey.wasPressedThisFrame)
             Endturn();
+
+        if (Keyboard.current.eKey.wasPressedThisFrame)
+            EuropePanel();
     }
 
     private void GenerateAllHexes()
@@ -609,5 +612,10 @@ public class GameManager : MonoBehaviour
                     other.gameObject.SetActive(false);
             }
         }
+    }
+
+    public void EuropePanel()
+    {
+        UIManager.instance.CheckEuropePanel();
     }
 }
