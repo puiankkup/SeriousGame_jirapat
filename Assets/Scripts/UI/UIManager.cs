@@ -58,6 +58,7 @@ public class UIManager : MonoBehaviour
 
     [SerializeField]
     private CargoSlot[] cargoSlots;
+    public CargoSlot[] CargoSlots { get { return cargoSlots; } }
 
     [SerializeField]
     private List<GameObject> allShipIcons;
@@ -123,6 +124,8 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private GameObject shipDragPrefab; //ship icon drag
     public GameObject ShipDragPrefab { get { return shipDragPrefab; } }
+
+    
 
     public static UIManager instance;
 
@@ -222,7 +225,7 @@ public class UIManager : MonoBehaviour
             HideUnitWorkInTown(GameManager.instance.CurTown.CurHex);
             DestroyAllShipIcons();
             DisableAllCargoSlots(cargoSlots);
-            DeleteAllCargoDragsInSlots();
+            DeleteAllCargoDragsInSlots(cargoSlots);
         }
         townPanel.SetActive(show);
     }
@@ -372,7 +375,7 @@ public class UIManager : MonoBehaviour
     {
         for (int i = 0; i < stockSlots.Length; i++)
         {
-            stockSlots[i].stockInit(i, hex.Town, GameManager.instance.ProductData[i].icons[0]);
+            stockSlots[i].StockInit(i, hex.Town, inEurope);
         }
     }
 
@@ -391,7 +394,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void SetupCargoSlot(NavalUnit ship)
+    public void SetupCargoSlot(NavalUnit ship, CargoSlot[] cargoSlots)
     {
         for (int i = 0; i < cargoSlots.Length; i++)
         {
@@ -413,10 +416,35 @@ public class UIManager : MonoBehaviour
             {
                 //first ship
                 NavalUnit firstShip = unit.gameObject.GetComponent<NavalUnit>();
-                SetupCargoSlot(firstShip);
+                SetupCargoSlot(firstShip, cargoSlots);
+                UpdateCargoSlots(firstShip, cargoSlots);
 
                 break;
             }
+        }
+    }
+
+    private void SetupShipsCargoSlotEurope(List<NavalUnit> ships)
+    {
+        foreach (Unit unit in ships)
+        {
+            if (unit.UnitType == UnitType.Naval)
+            {
+                //first ship
+                NavalUnit firstShip = unit.gameObject.GetComponent<NavalUnit>();
+                SetupCargoSlot(firstShip, cargoSlotsEurope);
+                UpdateCargoSlots(firstShip, cargoSlotsEurope);
+
+                break;
+            }
+        }
+    }
+
+    public void SetupStockSlotsEurope()
+    {
+        for (int i = 0; i < stockSlotsEurope.Length; i++)
+        {
+            stockSlotsEurope[i].StockInitEurope(i);
         }
     }
 
@@ -445,7 +473,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    private void DeleteAllCargoDragsInSlots()
+    private void DeleteAllCargoDragsInSlots(CargoSlot[] cargoSlots)
     {
         foreach (CargoSlot slot in cargoSlots)
         {
@@ -457,9 +485,9 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void UpdateCargoSlots(NavalUnit ship) //Update icon in ship's hold
+    public void UpdateCargoSlots(NavalUnit ship, CargoSlot[] cargoSlots) //Update icon in ship's hold
     {
-        DeleteAllCargoDragsInSlots();
+        DeleteAllCargoDragsInSlots(cargoSlots);
 
         for (int i = 0; i < ship.CargoList.Count; i++)
         {
@@ -493,6 +521,8 @@ public class UIManager : MonoBehaviour
 
             SetupShipsToEurope(EuropeManager.instance.ShipsToEurope);
             SetupShipsInEurope(EuropeManager.instance.ShipsInEurope);
+            SetupShipsCargoSlotEurope(EuropeManager.instance.ShipsInEurope);
+            SetupStockSlotsEurope();
         }
     }
 

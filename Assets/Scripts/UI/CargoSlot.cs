@@ -16,9 +16,17 @@ public class CargoSlot : MonoBehaviour, IDropHandler
     [SerializeField]
     private UIManager uiMgr;
 
+    [SerializeField]
+    private GameManager gameMgr;
+
+    [SerializeField]
+    private EuropeManager EUMgr;
+
     void Awake()
     {
         uiMgr = UIManager.instance;
+        gameMgr = GameManager.instance;
+        EUMgr = EuropeManager.instance;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -58,8 +66,17 @@ public class CargoSlot : MonoBehaviour, IDropHandler
         cargoObj.transform.position = transform.position;*/
 
         int cargoLeft = ship.AddCargo(holdId, stockDrag.Cargo);
-        stockDrag.Cargo.Quantity = cargoLeft;
+        
+        if (uiMgr.InEurope)
+        {
+            uiMgr.UpdateCargoSlots(ship, uiMgr.CargoSlotsEurope);
+            //Buy from market
+            gameMgr.PlayerFaction.Money -=
+                stockDrag.Cargo.Quantity * EUMgr.EuropeStocks[stockDrag.Cargo.ProductID].AskPrice;
+        }
+        else
+            uiMgr.UpdateCargoSlots(ship, uiMgr.CargoSlots);
 
-        uiMgr.UpdateCargoSlots(ship);
+        stockDrag.Cargo.Quantity = cargoLeft;
     }
 }
