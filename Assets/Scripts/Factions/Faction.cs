@@ -64,6 +64,7 @@ public class Faction : MonoBehaviour
     private bool isTropicalNatives;
     public bool IsTropicalNatives { get { return isTropicalNatives; } }
 
+    [SerializeField]
     private int money = 1000;
     public int Money { get { return money; } set { money = value; } }
 
