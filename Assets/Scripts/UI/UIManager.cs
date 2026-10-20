@@ -240,6 +240,7 @@ public class UIManager : MonoBehaviour
         SetupStockSlots(curHex);
         SetupShipsInPort(curHex);
         SetupShipsCargoSlot(curHex);
+        UpdateMoneyText();
     }
 
     private void SetupYieldInTerrain()
@@ -389,7 +390,7 @@ public class UIManager : MonoBehaviour
                 allShipIcons.Add(unitObj);
 
                 ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
-                shipIcon.UnitInit((NavalUnit)unit);
+                shipIcon.UnitInit((NavalUnit)unit, false);
             }
         }
     }
@@ -509,7 +510,7 @@ public class UIManager : MonoBehaviour
         if (flag == false)
         {
             DestroyAllShipsEuropeIcons();
-
+            DisableAllCargoSlots(cargoSlotsEurope);
             europePanel.SetActive(false);
             inEurope = false;
         }
@@ -520,9 +521,11 @@ public class UIManager : MonoBehaviour
             inEurope = true;
 
             SetupShipsToEurope(EuropeManager.instance.ShipsToEurope);
+            SetupShipsFromEurope(EuropeManager.instance.ShipsFromEurope);
             SetupShipsInEurope(EuropeManager.instance.ShipsInEurope);
             SetupShipsCargoSlotEurope(EuropeManager.instance.ShipsInEurope);
             SetupStockSlotsEurope();
+            UpdateMoneyEuropeText();
         }
     }
 
@@ -542,7 +545,7 @@ public class UIManager : MonoBehaviour
             allShipToEuropeIcons.Add(unitObj);
 
             ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
-            shipIcon.UnitInit(shipInTransit.Ship);
+            shipIcon.UnitInit(shipInTransit.Ship, false);
             shipIcon.UpdateTurnText(shipInTransit.TurnLeft);
         }
     }
@@ -573,8 +576,44 @@ public class UIManager : MonoBehaviour
                 allShipInEuropeIcons.Add(unitObj);
 
                 ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
-                shipIcon.UnitInit((NavalUnit)unit);
+                shipIcon.UnitInit((NavalUnit)unit, true);
             }
         }
+    }
+
+    public void UpdateMoneyText()
+    {
+        moneyText.text = $"{GameManager.instance.PlayerFaction.Money}";
+    }
+
+    public void UpdateMoneyEuropeText()
+    {
+        moneyEuropeText.text = $"{GameManager.instance.PlayerFaction.Money}";
+    }
+
+    private void SetupShipsFromEurope(List<ShipInTransit> shipsToEU)
+    {
+        foreach (ShipInTransit shipInTransit in shipsToEU)
+        {
+            GameObject unitObj = Instantiate(shipInPortPrefab, fromEuropeShipsParent.transform);
+            allShipFromEuropeIcons.Add(unitObj);
+
+            ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
+            shipIcon.UnitInit(shipInTransit.Ship, false);
+            shipIcon.UpdateTurnText(shipInTransit.TurnLeft);
+        }
+    }
+
+    public void UpdateIconsFromEuropeToNewWorld()
+    {
+        DestroyShipIcons(allShipFromEuropeIcons);
+        SetupShipsFromEurope(EuropeManager.instance.ShipsFromEurope);
+
+        DestroyShipIcons(AllShipInEuropeIcons);
+        SetupShipsInEurope(EuropeManager.instance.ShipsInEurope);
+
+        DeleteAllCargoDragsInSlots(cargoSlotsEurope);
+        DisableAllCargoSlots(cargoSlotsEurope);
+        SetupShipsCargoSlotEurope(EuropeManager.instance.ShipsInEurope);
     }
 }

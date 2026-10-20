@@ -70,6 +70,8 @@ public class StockSlot : MonoBehaviour, IDropHandler
             //Set to market
             gameMgr.PlayerFaction.Money +=
                 cargoDrag.Cargo.Quantity * EUMgr.EuropeStocks[productId].BidPrice;
+
+            uiMgr.UpdateMoneyEuropeText();
         }
         else
         {
