@@ -807,4 +807,15 @@ public class GameManager : MonoBehaviour
     {
         return HexCalculator.CheckIfHexAroundHasTown(allHexes, hex);
     }
+
+    public void CheckUnmetFaction(Unit unit)
+    {
+        Faction faction = HexCalculator.CheckNeverMetFaction(allHexes, unit);
+
+        if (faction != null)
+        {
+            curForeignFaction = faction;
+            DialogManager.instance.ToggleForeignDialog(true);
+        }
+    }
 }

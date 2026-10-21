@@ -215,5 +215,8 @@ public class LandUnit : Unit
 
         if (ship != null)
             BoardingShip(ship);
+
+        if (faction == gameMgr.PlayerFaction)
+            gameMgr.CheckUnmetFaction(this);
     }
 }
