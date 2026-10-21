@@ -93,6 +93,9 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     [SerializeField]
     protected GameManager gameMgr;
 
+    [SerializeField]
+    protected UIManager uiMgr;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

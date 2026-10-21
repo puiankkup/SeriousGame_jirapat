@@ -115,6 +115,10 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private Unit loser;
 
+    [SerializeField]
+    private Faction curForeignFaction; //cur Faction that player's meeting
+    public Faction CurForeignFaction { get { return curForeignFaction; } set { curForeignFaction = value; } }
+
     public static GameManager instance;
 
     void Awake()
@@ -134,6 +138,8 @@ public class GameManager : MonoBehaviour
         GenerateAllEuropeanExplorerUnits();
         GenerateAllNativeTowns();
         GenerateAllNativeUnits();
+
+        ShowFirstKingDialogText();
     }
 
     // Update is called once per frame
@@ -407,7 +413,7 @@ public class GameManager : MonoBehaviour
         GameObject obj = Instantiate(landUnitPrefab, hex.Pos, Quaternion.identity, ship.PassengerParent.transform);
         LandUnit unit = obj.GetComponent<LandUnit>();
 
-        unit.UnitInit(this, faction, landUnitData[unitId]);
+        unit.UnitInit(this, UIManager.instance, faction, landUnitData[unitId]);
         unit.SetupPosition(hex);
 
         unit.UnitStatus = UnitStatus.OnBoard;
@@ -502,7 +508,7 @@ public class GameManager : MonoBehaviour
         GameObject obj = Instantiate(landUnitPrefab, hex.Pos, Quaternion.identity, faction.UnitParent);
         LandUnit unit = obj.GetComponent<LandUnit>();
 
-        unit.UnitInit(this, faction, landUnitData[unitId]);
+        unit.UnitInit(this, UIManager.instance, faction, landUnitData[unitId]);
         unit.SetupPosition(hex);
         unit.ShowHideSprite(show);
 
@@ -790,5 +796,15 @@ public class GameManager : MonoBehaviour
         CalculateCombatLogic(attacker, defender);
 
         StartCoroutine(ShowUnitDies(4f, winner, loser));
+    }
+
+    public void ShowFirstKingDialogText()
+    {
+        DialogManager.instance.ShowFirstKingQuestDialogText();
+    }
+
+    public bool CheckIfAroundHexHasTown(Hex hex)
+    {
+        return HexCalculator.CheckIfHexAroundHasTown(allHexes, hex);
     }
 }
