@@ -51,4 +51,25 @@ public class DialogManager : MonoBehaviour
 
         dialogs[1].gameObject.SetActive(flag);
     }
+
+    public void ToggleNavalDialog(bool flag)
+    {
+        dialogs[0].gameObject.SetActive(flag);
+    }
+
+    public void ShowCombatResult(Unit winner, Unit loser)
+    {
+        dialogs[0].gameObject.SetActive(true);
+        dialogs[0].DialogCombatResultInit(winner, loser);
+    }
+
+    public void CombatAnalysisInit(Unit ourUnit, Unit enemyUnit)
+    {
+        dialogs[9].DialogCombatAnalysisInit(ourUnit, enemyUnit);
+    }
+
+    public void ToggleCombatPanel(bool flag)
+    {
+        dialogs[9].gameObject.SetActive(flag);
+    }
 }

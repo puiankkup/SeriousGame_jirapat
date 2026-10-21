@@ -66,6 +66,10 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     public Hex TargetHex { get { return targetHex; } set { targetHex = value; } }
 
     [SerializeField]
+    protected Unit targetUnit;
+    public Unit TargetUnit { get { return targetUnit; } set { targetUnit = value; } }
+
+    [SerializeField]
     protected bool isMoving = false;
     public bool IsMoving { get { return isMoving; } set { isMoving = value; } }
 
@@ -113,6 +117,35 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         }
     }
 
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        //Debug.Log("Mouse Click");
+        if (eventData.button == PointerEventData.InputButton.Left)
+        {
+            if (faction == gameMgr.PlayerFaction)
+            {
+                gameMgr.SelectPlayerUnit(this);
+            }
+        }
+
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            if (gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, curHex))
+            {
+                if (faction == gameMgr.PlayerFaction)//same side unit
+                    gameMgr.CurUnit.PrepareMoveToHex(curHex);
+                else//diff side unit
+                {
+                    Debug.Log($"{gameMgr.CurUnit} Attacks {unitName}");
+                    if (curHex.MoveCost > movePoint)
+                        return;
+
+                    gameMgr.CurUnit.AttackUnit(curHex, this);
+                }   
+            }
+        }
+    }
+
     public void SetupPosition(Hex hex)
     {
         curHex = hex;
@@ -141,29 +174,6 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     {
         unitSprite.sortingOrder = 2;
         flagSprite.sortingOrder = 3;
-    }
-
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        //Debug.Log("Mouse Click");
-        if (eventData.button == PointerEventData.InputButton.Left)
-        {
-            if (faction == gameMgr.PlayerFaction)
-            {
-                gameMgr.SelectPlayerUnit(this);
-            }
-        }
-
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            if (gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, curHex))
-            {
-                if (faction == gameMgr.PlayerFaction)//same side unit
-                    gameMgr.CurUnit.PrepareMoveToHex(curHex);
-                else//diff side unit
-                    Debug.Log($"{gameMgr.CurUnit} Attacks {unitName}");
-            }
-        }
     }
 
     public virtual void PrepareMoveToHex(Hex target) //Begin to move by RC or AI auto movement
@@ -220,5 +230,24 @@ public class Unit : MonoBehaviour, IPointerClickHandler
             if (faction == gameMgr.PlayerFaction)
                 gameMgr.ClearDarkFogAroundEveryUnit(faction);
         }
+    }
+
+    public void AttackUnit(Hex target, Unit defender) //Begin to Attack
+    {
+        //Debug.Log($"MoveCost-{target.MoveCost}");
+        //Debug.Log($"UnitMovementP-{movePoint}");
+        //Debug.Log("Attack");
+
+        if (target.MoveCost > movePoint)
+            return;
+
+        //isMoving = true;
+        targetHex = target;
+        targetUnit = defender;
+        //Debug.Log($"Target Pos:{targetHex.transform.position.x},{targetHex.transform.position.y}");
+
+        //Attack Animation
+
+        gameMgr.StartCombat(this, defender);
     }
 }
