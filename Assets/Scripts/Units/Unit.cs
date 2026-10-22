@@ -16,7 +16,8 @@ public enum UnitStatus
     Clearing,
     Building,
     WorkInField,
-    WorkInTown
+    WorkInTown,
+    Hidden
 }
 
 public class Unit : MonoBehaviour, IPointerClickHandler

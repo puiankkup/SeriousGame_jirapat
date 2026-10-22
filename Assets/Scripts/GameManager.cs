@@ -818,4 +818,33 @@ public class GameManager : MonoBehaviour
             DialogManager.instance.ToggleForeignDialog(true);
         }
     }
+
+    //Ship bought from Europe in Map01 as hidden ship at x, y (0, 0)
+    public NavalUnit GenerateHiddenShip(int id)
+    {
+        Hex hex = allHexes[0, 0];
+
+        GameObject obj = Instantiate(navalUnitPrefab, hex.Pos, Quaternion.identity, playerFaction.UnitParent);
+        NavalUnit ship = obj.GetComponent<NavalUnit>();
+
+        ship.UnitInit(this, playerFaction, navalUnitData[id]);
+        ship.SetupPosition(hex);
+        playerFaction.Units.Add(ship);
+        ship.UnitStatus = UnitStatus.Hidden;
+
+        return ship;
+    }
+
+    public bool CheckShipPriceAndMoney(int i)
+    {
+        if (playerFaction.Money < navalUnitData[i].price)
+            return false;
+        else
+            return true;
+    }
+
+    public void PayShipPrice(int i)
+    {
+        playerFaction.Money -= navalUnitData[i].price;
+    }
 }
