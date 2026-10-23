@@ -187,13 +187,24 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    private void DestroyOldUnitDrag()
+    public void DestroyOldUnitDrag()
     {
-        foreach (GameObject obj in allUnitDrags)
+        if (inEurope)
         {
-            Destroy(obj);
+            foreach (GameObject obj in waitingLandUnitsInEuropeIcons)
+            {
+                Destroy(obj);
+            }
+            waitingLandUnitsInEuropeIcons.Clear();
         }
-        allUnitDrags.Clear();
+        else
+        {
+            foreach (GameObject obj in allUnitDrags)
+            {
+                Destroy(obj);
+            }
+            allUnitDrags.Clear();
+        }
     }
 
     private void HideUnitWorkInTown(Hex hex)
@@ -549,6 +560,8 @@ public class UIManager : MonoBehaviour
             SetupShipsFromEurope(EuropeManager.instance.ShipsFromEurope);
             SetupShipsInEurope(EuropeManager.instance.ShipsInEurope);
             SetupShipsCargoSlotEurope(EuropeManager.instance.ShipsInEurope);
+            DestroyOldUnitDrag();
+            SetupUnitDragInEuropePort();
             SetupStockSlotsEurope();
             UpdateMoneyEuropeText();
         }

@@ -34,7 +34,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6638646053682593989
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -91,6 +91,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1163532693369091168
 GameObject:
   m_ObjectHideFlags: 0
@@ -196,12 +197,19 @@ MonoBehaviour:
   curPos: {x: 0, y: 0}
   curHex: {fileID: 0}
   targetHex: {fileID: 0}
+  targetUnit: {fileID: 0}
   isMoving: 0
   visible: 0
   unitSprite: {fileID: 6638646053682593989}
   flagSprite: {fileID: 4095814840629939599}
   borderSprite: {fileID: 3643230956228529744}
+  statusSprite: {fileID: 0}
+  statusSpritesList:
+  - {fileID: 21300000, guid: d518533aa08c47043895be8a1d1f1744, type: 3}
+  - {fileID: 21300000, guid: d5150ce3c0d6e2e4483aff2b9b05e14f, type: 3}
+  - {fileID: 21300000, guid: 639494950e0f08b4c8ac258704221556, type: 3}
   gameMgr: {fileID: 0}
+  uiMgr: {fileID: 0}
   landUnitType: 0
   toolsNum: 0
   musketsNum: 0
@@ -244,7 +252,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3643230956228529744
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -301,6 +309,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &5930204781586567200
 GameObject:
   m_ObjectHideFlags: 0
@@ -335,7 +344,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4095814840629939599
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -392,3 +401,4 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
