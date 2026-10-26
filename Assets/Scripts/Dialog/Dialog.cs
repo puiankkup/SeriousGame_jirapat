@@ -112,7 +112,7 @@ public class Dialog : MonoBehaviour
             btnOkay.gameObject.SetActive(true);
     }
 
-    public void DialogNativeIntroInit(Faction faction)
+    public void DialogFactionIntroInit(Faction faction)
     {
         if (charImage != null && faction.LeaderSprite != null)
             charImage.sprite = faction.LeaderSprite;

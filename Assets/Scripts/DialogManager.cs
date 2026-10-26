@@ -79,7 +79,7 @@ public class DialogManager : MonoBehaviour
         dialogs[3].gameObject.SetActive(flag);
 
         if (flag)
-            dialogs[3].DialogNativeIntroInit(GameManager.instance.CurForeignFaction);
+            dialogs[3].DialogFactionIntroInit(GameManager.instance.CurForeignFaction);
         else
             GameManager.instance.CurForeignFaction = null;
     }
