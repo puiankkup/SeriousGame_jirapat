@@ -588,8 +588,14 @@ public class GameManager : MonoBehaviour
 
     public void Endturn()
     {
+        if (playerTurn == false)
+            return;
+
         if (curUnit != null)
             curUnit.ToggleBorder(false, Color.green);
+
+        year++;
+        DialogManager.instance.ToggleAiMoveDialog(true);
 
         UIManager.instance.CheckActiveUIPanel();
         EuropeManager.instance.UpdateShipInTransitTurn();
@@ -638,6 +644,8 @@ public class GameManager : MonoBehaviour
         playerTurn = true;
         SelectPlayerFirstUnit();
         AccumulateStockAllTowns();
+
+        DialogManager.instance.ToggleAiMoveDialog(false);
     }
 
     public void HideOtherLandUnits(Unit thisUnit)
