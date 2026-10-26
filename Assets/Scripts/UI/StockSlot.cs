@@ -124,7 +124,7 @@ public class StockSlot : MonoBehaviour, IDropHandler
             quantity = EUMgr.EuropeStocks[productId].Quantity;
 
             stockText.text =
-                 $"{EUMgr.EuropeStocks[productId].BidPrice}/{EUMgr.EuropeStocks[productId].BidPrice}";
+                 $"{EUMgr.EuropeStocks[productId].BidPrice}/{EUMgr.EuropeStocks[productId].AskPrice}";
 
         }
         else

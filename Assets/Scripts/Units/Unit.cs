@@ -301,7 +301,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
 
         //Find destination hex
 
-        Debug.Log($"dest:{destinationHex.X}, {destinationHex.Y}");
+        //Debug.Log($"dest:{destinationHex.X}, {destinationHex.Y}");
         nextHex = HexCalculator.FindNextHexToGo(this, CurHex, destinationHex, gameMgr.AllHexes);
 
         if (nextHex == null)
