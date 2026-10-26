@@ -67,7 +67,7 @@ public class StockSlot : MonoBehaviour, IDropHandler
         if (uiMgr.InEurope)
         {
             uiMgr.UpdateCargoSlots(cargoDrag.Ship, uiMgr.CargoSlotsEurope);
-            //Set to market
+            //Sell to market
             gameMgr.PlayerFaction.Money +=
                 cargoDrag.Cargo.Quantity * EUMgr.EuropeStocks[productId].BidPrice;
 
@@ -101,7 +101,7 @@ public class StockSlot : MonoBehaviour, IDropHandler
 
         if (Europe)
             stockText.text = 
-                $"{EUMgr.EuropeStocks[i].BidPrice}/{EUMgr.EuropeStocks[i].BidPrice}";
+                $"{EUMgr.EuropeStocks[i].BidPrice}/{EUMgr.EuropeStocks[i].AskPrice}";
         else
             stockText.text = quantity.ToString();
 
