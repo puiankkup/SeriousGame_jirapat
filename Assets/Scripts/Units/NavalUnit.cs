@@ -84,8 +84,8 @@ public class NavalUnit : Unit
             passenger.CurHex = hex;
             passenger.CurPos = hex.Pos;
         }
-        if (faction == gameMgr.PlayerFaction)
-            gameMgr.CheckUnmetFaction(this);
+
+        gameMgr.CheckUnmetFaction(this);
 
         gameMgr.CheckShipToEurope();
 

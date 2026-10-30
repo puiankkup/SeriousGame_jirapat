@@ -207,19 +207,18 @@ public class LandUnit : Unit
     {
         base.StayOnHex(hex);
 
+        if (destinationHex != null)
+            CheckMoveToDestination();
+
+        gameMgr.CheckUnmetFaction(this);
+
         if (hex.HexType != HexType.Ocean)
-            return;
+            return; //after this will be boarding ship process
 
         //Check again if this ship can be boarded
         NavalUnit ship = gameMgr.CheckIfHexHasOurShipToBoard(hex);
 
         if (ship != null)
             BoardingShip(ship);
-
-        if (destinationHex != null)
-            CheckMoveToDestination();
-
-        if (faction == gameMgr.PlayerFaction)
-            gameMgr.CheckUnmetFaction(this);
     }
 }

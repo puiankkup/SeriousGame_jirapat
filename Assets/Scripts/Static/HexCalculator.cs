@@ -128,6 +128,27 @@ public static class HexCalculator
         return null;
     }
 
+    public static Faction UnMetFactionCheckForPlayer(Hex[,] hexes, Unit unmetFactionUnit)
+    {
+        List<Hex> aroundHexes = new List<Hex>();
+        aroundHexes = GetHexAround(hexes, unmetFactionUnit.CurHex);
+
+        foreach (Hex hex in aroundHexes)
+        {
+            foreach (Unit other in hex.UnitsInHex)
+            {
+                if (other.Faction == GameManager.instance.PlayerFaction)
+                {
+                    if (unmetFactionUnit.Faction.MetByPlayer == false)
+                    {
+                        return unmetFactionUnit.Faction;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
     private static List<HexDirection> GetHexDirectionList(Hex currentHex, Hex destHex)
     {
         //Debug.Log("Get Direction");
