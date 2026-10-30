@@ -824,16 +824,12 @@ public class GameManager : MonoBehaviour
 
     public void CheckUnmetFaction(Unit unit)
     {
-        Debug.Log($"Unit:{unit.UnitName}-Faction:{unit.Faction}");
-
         Faction faction = null;
 
         if (unit.Faction == playerFaction)
             faction = HexCalculator.CheckNeverMetFaction(allHexes, unit);
         else if (unit.Faction.MetByPlayer == false)
             faction = HexCalculator.UnMetFactionCheckForPlayer(allHexes, unit);
-
-        Debug.Log(faction);
 
         if (faction != null)
         {
