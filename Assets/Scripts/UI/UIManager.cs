@@ -322,8 +322,16 @@ public class UIManager : MonoBehaviour
 
         for (int i = 0; i < btnYieldTexts.Length; i++)
         {
+            int id = GameManager.instance.GetIfProductIDDoubledFromExpert(currentSlot.Hex);
+            int n = 0;
+
+            if (i == id)
+                n = currentSlot.NormalYield[i] * 2;
+            else
+                n = currentSlot.NormalYield[i];
+
             string s = string.Format("{0} {1}",
-                currentSlot.NormalYield[i], GameManager.instance.ProductData[i].productName);
+                n, GameManager.instance.ProductData[i].productName);
 
             btnYieldTexts[i].text = s;
         }

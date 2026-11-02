@@ -14,7 +14,22 @@ public enum LandUnitType
     Lumberjacks,
     Carpenters,
     OreMiners,
-    Blacksmiths
+    Blacksmiths,
+    SugarPlanters,
+    TobaccoPlanters,
+    CottonPlanters,
+    FurTrappers,
+    SilverMiners,
+    Ranchers,
+    RumDistillers,
+    Tobacconists,
+    CottonWeavers,
+    FurTraders,
+    Missionaries,
+    FirebrandPreachers,
+    Statesmen,
+    Gunsmiths,
+    PettyCriminals
 }
 
 public class LandUnit : Unit
