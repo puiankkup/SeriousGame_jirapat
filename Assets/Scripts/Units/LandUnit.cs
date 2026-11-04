@@ -150,8 +150,10 @@ public class LandUnit : Unit
         }
         else
         {
+            Debug.Log("Clearing");
             unitStatus = UnitStatus.Clearing;
             toolsNum -= 20;
+            ChangeStatusIcon();
         }
     }
 
@@ -184,8 +186,10 @@ public class LandUnit : Unit
         }
         else
         {
+            Debug.Log("Building");
             unitStatus = UnitStatus.Building;
             toolsNum -= 20;
+            ChangeStatusIcon();
         }
     }
 
