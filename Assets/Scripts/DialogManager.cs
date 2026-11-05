@@ -3,7 +3,7 @@ using UnityEngine;
 public class DialogManager : MonoBehaviour
 {
     [SerializeField]
-    private Dialog[] dialogs; //0 - Naval
+    private Dialog[] dialogs; //0 - Naval, 1 - AI move, 2 - Army, 3 - Foreign, 4 - Scout, 5 - King, 6 - Colony, 7 - Trade, 8 - Religious, 9 - Combat
 
     [SerializeField]
     private DialogData[] dialogData;
@@ -27,6 +27,7 @@ public class DialogManager : MonoBehaviour
         
     }
 
+    #region Naval Dialog
     public void GoToEuropeQuestion()
     {
         dialogs[0].gameObject.SetActive(true);
@@ -44,14 +45,6 @@ public class DialogManager : MonoBehaviour
         dialogs[0].gameObject.SetActive(false);
     }
 
-    public void ToggleAiMoveDialog(bool flag)
-    {
-        if (flag)
-            dialogs[1].NotiText.text = ($"Year: {GameManager.instance.Year}\nAI is moving...");
-
-        dialogs[1].gameObject.SetActive(flag);
-    }
-
     public void ToggleNavalDialog(bool flag)
     {
         dialogs[0].gameObject.SetActive(flag);
@@ -62,16 +55,46 @@ public class DialogManager : MonoBehaviour
         dialogs[0].gameObject.SetActive(true);
         dialogs[0].DialogCombatResultInit(winner, loser);
     }
+    #endregion
 
-    public void CombatAnalysisInit(Unit ourUnit, Unit enemyUnit)
+    #region AI move Dialog
+    public void ToggleAiMoveDialog(bool flag)
     {
-        dialogs[9].DialogCombatAnalysisInit(ourUnit, enemyUnit);
+        if (flag)
+            dialogs[1].NotiText.text = ($"Year: {GameManager.instance.Year}\nAI is moving...");
+
+        dialogs[1].gameObject.SetActive(flag);
+    }
+    #endregion
+
+    #region Army Dialog
+    public void ToggleArmyDialog(bool flag)
+    {
+        dialogs[2].gameObject.SetActive(flag);
     }
 
-    public void ToggleCombatPanel(bool flag)
+    public void WhetherToDeclareWarOnNation()
     {
-        dialogs[9].gameObject.SetActive(flag);
+        GameManager.instance.CurForeignFaction.MetByPlayer = true;
+        dialogs[2].ToDeclareWarQuestion(GameManager.instance.CurForeignFaction);
     }
+
+    public void LetsDeclarWarOnThem()//Map with Yes (Declare war on them) button
+    {
+        GameManager.instance.CurForeignFaction.AtPeaceWithPlayer = false;
+        dialogs[2].YouHaveDeclaredWarByAttack(GameManager.instance.CurForeignFaction);
+    }
+
+    public void AttackAfterDeclareWar()
+    {
+        ToggleArmyDialog(false);
+        if (GameManager.instance.CurTarget != null)
+        {
+            Unit defender = GameManager.instance.CurTarget;
+            GameManager.instance.CurUnit.AttackUnit(defender.CurHex, defender);
+        }
+    }
+    #endregion
 
     #region Foreign Dialog
     public void ToggleForeignDialog(bool flag)
@@ -137,6 +160,18 @@ public class DialogManager : MonoBehaviour
         string text = "Establish few colonies and sell these raw materials to our market: <color=yellow>Sugar</color>," +
             " <color=yellow>Tobacco</color> and <color=yellow>Cotton</color>.";
         dialogs[5].ShowNotiText(text);
+    }
+    #endregion
+
+    #region Combat Dialog
+    public void CombatAnalysisInit(Unit ourUnit, Unit enemyUnit)
+    {
+        dialogs[9].DialogCombatAnalysisInit(ourUnit, enemyUnit);
+    }
+
+    public void ToggleCombatPanel(bool flag)
+    {
+        dialogs[9].gameObject.SetActive(flag);
     }
     #endregion
 }

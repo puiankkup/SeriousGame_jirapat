@@ -156,10 +156,14 @@ public class Unit : MonoBehaviour, IPointerClickHandler
                 else//diff side unit
                 {
                     Debug.Log($"{gameMgr.CurUnit} Attacks {unitName}");
+
                     if (curHex.MoveCost > movePoint)
                         return;
 
-                    gameMgr.CurUnit.AttackUnit(curHex, this);
+                    if (faction.AtPeaceWithPlayer == false)//normal attack
+                        gameMgr.CurUnit.AttackUnit(curHex, this);
+                    else//declare war
+                        gameMgr.ToAttackNationAtPeace(this);
                 }   
             }
         }

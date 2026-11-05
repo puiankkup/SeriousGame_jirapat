@@ -12282,8 +12282,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1472359759}
         m_TargetAssemblyTypeName: DialogManager, Assembly-CSharp
-        m_MethodName: NoGoToEurope
-        m_Mode: 1
+        m_MethodName: ToggleArmyDialog
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -33243,6 +33243,7 @@ MonoBehaviour:
   navalUnitPrefab: {fileID: 1163532693369091168, guid: ad3d6a879412b964db0589cd6e9c4d73, type: 3}
   townPrefab: {fileID: 1163532693369091168, guid: 07a4a9f33908e134ea5f3d62ae421295, type: 3}
   curUnit: {fileID: 0}
+  curTarget: {fileID: 0}
   curAiUnit: {fileID: 0}
   landUnitData:
   - {fileID: 11400000, guid: 91d8c832f1b2f364098983b436762388, type: 2}
@@ -36489,7 +36490,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1472359759}
         m_TargetAssemblyTypeName: DialogManager, Assembly-CSharp
-        m_MethodName: YesGoToEurope
+        m_MethodName: LetsDeclarWarOnThem
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -37683,8 +37684,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1472359759}
         m_TargetAssemblyTypeName: DialogManager, Assembly-CSharp
-        m_MethodName: ToggleNavalDialog
-        m_Mode: 6
+        m_MethodName: AttackAfterDeclareWar
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
