@@ -79,7 +79,7 @@ public class DialogManager : MonoBehaviour
         dialogs[2].ToDeclareWarQuestion(GameManager.instance.CurForeignFaction);
     }
 
-    public void LetsDeclarWarOnThem()//Map with Yes (Declare war on them) button
+    public void LetsDeclareWarOnThem()//Map with Yes (Declare war on them) button
     {
         GameManager.instance.CurForeignFaction.AtPeaceWithPlayer = false;
         dialogs[2].YouHaveDeclaredWarByAttack(GameManager.instance.CurForeignFaction);
