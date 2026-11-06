@@ -247,4 +247,14 @@ public static class HexCalculator
 
         return null;
     }
+
+    public static Unit CheckIfThisHexHasOtherFactionUnit(Hex hex, Faction faction)
+    {
+        foreach (Unit u in hex.UnitsInHex)
+        {
+            if (u.Faction != faction)
+                return u;
+        }
+        return null;
+    }
 }
