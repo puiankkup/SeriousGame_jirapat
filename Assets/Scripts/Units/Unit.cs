@@ -157,7 +157,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
                 {
                     Debug.Log($"{gameMgr.CurUnit} Attacks {unitName}");
 
-                    if (curHex.MoveCost > movePoint)
+                    if (curHex.MoveCost > gameMgr.CurUnit.MovePoint)
                         return;
 
                     if (faction.AtPeaceWithPlayer == false)//normal attack
