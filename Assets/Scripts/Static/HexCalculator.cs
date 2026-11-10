@@ -257,4 +257,22 @@ public static class HexCalculator
         }
         return null;
     }
+
+    public static bool CheckIfThereIsPlayerUnitAround(Hex[,] hexes, Unit unit)
+    {
+        List<Hex> aroundHexes = new List<Hex>();
+        aroundHexes = GetHexAround(hexes, unit.CurHex);
+
+        foreach (Hex hex in aroundHexes)
+        {
+            foreach (Unit other in hex.UnitsInHex)
+            {
+                if (other.Faction == GameManager.instance.PlayerFaction)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }

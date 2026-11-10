@@ -222,7 +222,7 @@ public class LandUnit : Unit
         unitStatus = UnitStatus.OnBoard;
     }
 
-    protected override void StayOnHex(Hex hex)
+    public override void StayOnHex(Hex hex)
     {
         base.StayOnHex(hex);
 

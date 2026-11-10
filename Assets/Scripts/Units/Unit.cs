@@ -164,7 +164,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
                         gameMgr.CurUnit.AttackUnit(curHex, this);
                     else//declare war
                         gameMgr.ToAttackNationAtPeace(this);
-                }   
+                }
             }
         }
     }
@@ -215,7 +215,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
             gameMgr.LeaveSeenFogAroundUnit(this);
     }
 
-    protected virtual void StayOnHex(Hex targetHex)
+    public virtual void StayOnHex(Hex targetHex)
     {
         //Old Hex
         curHex.UnitsInHex.Remove(this);

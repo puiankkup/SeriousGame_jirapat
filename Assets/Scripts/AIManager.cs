@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
 public class AIManager : MonoBehaviour
 {
@@ -28,6 +28,15 @@ public class AIManager : MonoBehaviour
 
         if (unit.DestinationHex != null)
             unit.CheckMoveToDestination();
+        else if (unit.Faction.AtPeaceWithPlayer == false)
+        {
+            Unit playerUnit = TryToFindPlayerUnit(unit);
+
+            if (playerUnit != null)
+                unit.AttackUnit(playerUnit.CurHex, playerUnit);
+            else
+                RandomMoveOneHex(unit);
+        }
         else
             RandomMoveOneHex(unit);
     }
@@ -40,7 +49,6 @@ public class AIManager : MonoBehaviour
 
             if (faction == GameManager.instance.PlayerFaction)
                 continue;
-
 
             foreach (Unit unit in faction.Units)
             {
@@ -86,16 +94,65 @@ public class AIManager : MonoBehaviour
         if (anyHex == null)
             return;
 
+        Unit otherUnit = HexCalculator.CheckIfThisHexHasOtherFactionUnit(anyHex, unit.Faction);
+
+        if (otherUnit == null) //No other faction's unit in that hex
+        {
+            AIUnitPrepareToMove(unit, anyHex);
+        }
+        else if (otherUnit.Faction == GameManager.instance.PlayerFaction)//that other unit is player
+        {
+            if (unit.Faction.AtPeaceWithPlayer)
+                AIUnitStayOnHex(unit);
+            else
+                unit.AttackUnit(anyHex, otherUnit);
+        }
+        else //other AI faction's unit in that hex
+        {
+            unit.AttackUnit(anyHex, otherUnit);//attack other AI
+        }
+    }
+
+    private void AIUnitPrepareToMove(Unit unit, Hex targetHex)
+    {
         switch (unit.UnitType)
         {
             case UnitType.Land:
                 LandUnit landUnit = (LandUnit)unit;
-                landUnit.PrepareMoveToHex(anyHex);
+                landUnit.PrepareMoveToHex(targetHex);
                 break;
             case UnitType.Naval:
                 NavalUnit navalUnit = (NavalUnit)unit;
-                navalUnit.PrepareMoveToHex(anyHex);
+                navalUnit.PrepareMoveToHex(targetHex);
                 break;
         }
+    }
+
+    private void AIUnitStayOnHex(Unit unit)
+    {
+        switch (unit.UnitType)
+        {
+            case UnitType.Land:
+                LandUnit landUnit = (LandUnit)unit;
+                landUnit.StayOnHex(landUnit.CurHex);
+                break;
+            case UnitType.Naval:
+                NavalUnit navalUnit = (NavalUnit)unit;
+                navalUnit.StayOnHex(navalUnit.CurHex);
+                break;
+        }
+    }
+
+    private Unit TryToFindPlayerUnit(Unit unit)
+    {
+        Unit otherUnit = HexCalculator.CheckIfThisHexHasOtherFactionUnit(unit.CurHex, unit.Faction);
+
+        if (otherUnit == null)
+            return null;
+
+        if (otherUnit.Faction == GameManager.instance.PlayerFaction)
+            return otherUnit;
+        else
+            return null;
     }
 }

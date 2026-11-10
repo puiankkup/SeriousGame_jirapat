@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -533,7 +534,10 @@ public class GameManager : MonoBehaviour
             {
                 int id = factions[i].IsTropicalNatives ? 4 : 3;  //Tropical or Plain Indians
 
-                GenerateLandUnit(factions[i], town.CurHex, id, false);
+                for (int j = 0; j < 2; j++)
+                {
+                    GenerateLandUnit(factions[i], town.CurHex, id, false);
+                }
             }
         }
     }
@@ -790,9 +794,24 @@ public class GameManager : MonoBehaviour
         Destroy(deadUnit.gameObject);
     }
 
-    private void ShowMilitaryResultDialog()
+    private void ShowMilitaryResultDialog(Unit winner, Unit loser)
     {
-        DialogManager.instance.ShowCombatResult(winner, loser);
+        Unit playerUnit = null;
+
+        if (winner.Faction == playerFaction)
+            playerUnit = winner;
+        else if (loser.Faction == playerFaction)
+            playerUnit = loser;
+
+        if (playerUnit != null)
+        {
+            if (playerUnit.UnitType == UnitType.Naval)
+                DialogManager.instance.ShowNavalCombatResult(winner, loser);
+            else
+                DialogManager.instance.ShowScoutCombatResult(winner, loser);
+        }
+        else
+            DialogManager.instance.ShowScoutCombatResult(winner, loser);
     }
 
     private IEnumerator ShowUnitDies(float seconds, Unit winner, Unit loser)
@@ -805,13 +824,15 @@ public class GameManager : MonoBehaviour
         Debug.Log("Animation");
 
         SetupDeadUnit(loser);
-        ShowMilitaryResultDialog();
+        ShowMilitaryResultDialog(winner, loser);
     }
 
     public void StartCombat(Unit attacker, Unit defender)
     {
         DialogManager.instance.CombatAnalysisInit(attacker, defender);
-        StartCoroutine(ShowCasualtyReportWait(0.5f));
+
+        if (attacker.Faction == playerFaction || defender.Faction == playerFaction)
+            StartCoroutine(ShowCasualtyReportWait(0.5f));
 
         CalculateCombatLogic(attacker, defender);
 

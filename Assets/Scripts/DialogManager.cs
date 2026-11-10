@@ -50,7 +50,7 @@ public class DialogManager : MonoBehaviour
         dialogs[0].gameObject.SetActive(flag);
     }
 
-    public void ShowCombatResult(Unit winner, Unit loser)
+    public void ShowNavalCombatResult(Unit winner, Unit loser)
     {
         dialogs[0].gameObject.SetActive(true);
         dialogs[0].DialogCombatResultInit(winner, loser);
@@ -116,6 +116,19 @@ public class DialogManager : MonoBehaviour
             ToggleForeignDialog(false);
         else
             dialogs[3].ThisMeansWar(GameManager.instance.CurForeignFaction);
+    }
+    #endregion
+
+    #region Scout Dialog
+    public void ToggleScoutDialog(bool flag)
+    {
+        dialogs[4].gameObject.SetActive(flag);
+    }
+
+    public void ShowScoutCombatResult(Unit winner, Unit loser)
+    {
+        dialogs[4].gameObject.SetActive(true);
+        dialogs[4].DialogCombatResultInit(winner, loser);
     }
     #endregion
 
