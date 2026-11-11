@@ -124,6 +124,9 @@ public class GameManager : MonoBehaviour
     private Faction curForeignFaction; //cur Faction that player's meeting
     public Faction CurForeignFaction { get { return curForeignFaction; } set { curForeignFaction = value; } }
 
+    private bool foundNewLand = false; //has player found a new world?
+    public bool FoundNewLand { get { return foundNewLand; } set { foundNewLand = value; } }
+
     public static GameManager instance;
 
     void Awake()
@@ -1088,5 +1091,10 @@ public class GameManager : MonoBehaviour
             DialogManager.instance.ToggleArmyDialog(true);
             DialogManager.instance.WhetherToDeclareWarOnNation();
         }
+    }
+
+    public bool CheckIfHexAroundHasLand(Hex hex)
+    {
+        return HexCalculator.CheckIfHexAroundHasLand(allHexes, hex);
     }
 }

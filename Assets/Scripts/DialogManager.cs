@@ -8,6 +8,9 @@ public class DialogManager : MonoBehaviour
     [SerializeField]
     private DialogData[] dialogData;
 
+    [SerializeField]
+    private GameObject[] eventPanels;
+
     public static DialogManager instance;
 
     void Awake()
@@ -223,6 +226,13 @@ public class DialogManager : MonoBehaviour
     public void ToggleCombatPanel(bool flag)
     {
         dialogs[9].gameObject.SetActive(flag);
+    }
+    #endregion
+
+    #region Events
+    public void ToggleNewLandEvent(bool flag)
+    {
+        eventPanels[0].SetActive(flag);
     }
     #endregion
 }

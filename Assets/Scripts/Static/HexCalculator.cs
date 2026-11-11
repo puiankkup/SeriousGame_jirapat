@@ -275,4 +275,19 @@ public static class HexCalculator
         }
         return false;
     }
+
+    public static bool CheckIfHexAroundHasLand(Hex[,] hexes, Hex center)
+    {
+        for (int i = 0; i < 6; i++)
+        {
+            Hex hex = FindHexByDir(center, (HexDirection)i, hexes);
+
+            if (hex == null)
+                continue;
+
+            if (hex.HexType != HexType.Ocean)
+                return true;
+        }
+        return false;
+    }
 }

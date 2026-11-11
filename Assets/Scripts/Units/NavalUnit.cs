@@ -89,6 +89,15 @@ public class NavalUnit : Unit
 
         gameMgr.CheckShipToEurope();
 
+        if (gameMgr.FoundNewLand == false)
+        {
+            if (gameMgr.CheckIfHexAroundHasLand(hex))
+            {
+                DialogManager.instance.ToggleNewLandEvent(true);
+                gameMgr.FoundNewLand = true;
+            }
+        }
+
         if (destinationHex != null)
             CheckMoveToDestination();
     }
