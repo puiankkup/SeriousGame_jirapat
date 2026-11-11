@@ -316,14 +316,16 @@ public class GameManager : MonoBehaviour
                 curUnit.gameObject.SetActive(false);
         }
 
-        if (unit.UnitType == UnitType.Land && unit.UnitStatus != UnitStatus.WorkInField)
+        if (unit.UnitType == UnitType.Land && unit.UnitStatus != UnitStatus.WorkInField && unit.UnitStatus != UnitStatus.Hidden)
         {
             unit.gameObject.SetActive(true);
             unit.SetUnitToFrontLayerOrder();
         }
 
         curUnit = unit;
-        CameraController.instance.MoveCamera(curUnit.transform.position);
+
+        if (unit.UnitStatus != UnitStatus.Hidden)
+            CameraController.instance.MoveCamera(curUnit.transform.position);
 
         HideOtherLandUnits(curUnit);
         FocusPlayerUnit(curUnit);
