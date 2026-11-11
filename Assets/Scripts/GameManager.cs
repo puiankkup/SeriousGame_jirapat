@@ -812,7 +812,7 @@ public class GameManager : MonoBehaviour
             else
                 DialogManager.instance.ShowArmyCombatResult(winner, loser);
         }
-        else if (winner.Faction.MetByPlayer || loser.Faction.m)
+        else if (winner.Faction.MetByPlayer || loser.Faction.MetByPlayer)
             DialogManager.instance.ShowScoutCombatResult(winner, loser);
     }
 
