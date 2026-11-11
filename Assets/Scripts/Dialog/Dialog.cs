@@ -85,7 +85,7 @@ public class Dialog : MonoBehaviour
 
     public void DialogCombatAnalysisInit(Unit attacker, Unit defender)
     {
-        Debug.Log(attackerFactionImage);
+        //Debug.Log(attackerFactionImage);
         attackerFactionImage.sprite = attacker.Faction.ShieldIcon;
         attackerImage[0].sprite = attacker.UnitSprite.sprite;
         attackerNameText[0].text = attacker.UnitName;
@@ -250,6 +250,28 @@ public class Dialog : MonoBehaviour
         {
             btnOkay.gameObject.SetActive(true);
             btnOkay.onClick.AddListener(() => dialogMgr.ToggleTradeDialog(false));
+        }
+    }
+
+    public void NotifyAboutImmigrantsWaiting(string unitName)
+    {
+        if (notiText != null)
+        {
+            notiText.text =
+                $"Due to religious unrest, <color=yellow>{unitName}</color> wants to immigrate to the new world. " +
+                $"They are waiting at your Europe home port. Press <color=yellow>E</color>.";
+        }
+
+        if (btnYes != null)
+            btnYes.gameObject.SetActive(false);
+
+        if (btnNo != null)
+            btnNo.gameObject.SetActive(false);
+
+        if (btnOkay != null)
+        {
+            btnOkay.gameObject.SetActive(true);
+            btnOkay.onClick.AddListener(() => dialogMgr.ToggleReligiousDialog(false));
         }
     }
 }

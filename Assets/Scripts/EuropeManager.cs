@@ -151,7 +151,7 @@ public class EuropeManager : MonoBehaviour
         int diffStock = europeStocks[i].Quantity - normalStock;
         //Debug.Log($"Diff Stock-{i} = {diffStock}");
 
-        int diffPrice = diffStock % -100;
+        int diffPrice = diffStock / -100;
         //Debug.Log($"Diff Price-{i} = {diffPrice}");
 
         europeStocks[i].UpdatePrice(diffPrice);
@@ -197,8 +197,21 @@ public class EuropeManager : MonoBehaviour
     {
         for (int i = 0; i < europeStocks.Length; i++)
         {
-            europeStocks[i].UpdateQuantity(Random.Range(15, 50));
+            europeStocks[i].UpdateQuantity(Random.Range(-1, -25));
             UpdateEuropePrice(i);
+        }
+    }
+
+    public void RandomImmigrantsToNewWorld()
+    {
+        int n = Random.Range(0, 100);
+
+        if (n < 40)
+        {
+            int max = GameManager.instance.LandUnitData.Length;
+            int id = Random.Range(0, max);
+            UIManager.instance.CreateRandomImmigrantsUnitDragInEuropePort(id);
+            DialogManager.instance.ImmigrantsNotification(id);
         }
     }
 }

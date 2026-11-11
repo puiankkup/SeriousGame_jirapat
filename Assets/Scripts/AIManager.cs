@@ -50,17 +50,17 @@ public class AIManager : MonoBehaviour
             if (faction == GameManager.instance.PlayerFaction)
                 continue;
 
-            foreach (Unit unit in faction.Units)
+            for (int i = 0; i < faction.Units.Count; i++)
             {
-                GameManager.instance.SelectAiUnit(unit);
+                GameManager.instance.SelectAiUnit(faction.Units[i]);
 
-                if (unit.Visible)
-                    CameraController.instance.MoveCamera(unit.CurPos);
+                if (faction.Units[i].Visible)
+                    CameraController.instance.MoveCamera(faction.Units[i].CurPos);
 
-                if (unit.UnitStatus == UnitStatus.OnBoard)
+                if (faction.Units[i].UnitStatus == UnitStatus.OnBoard)
                     continue;
                 //Debug.Log("Move");
-                AutoMoveToHex(unit);
+                AutoMoveToHex(faction.Units[i]);
 
                 yield return new WaitForSeconds(0.1f);
             }

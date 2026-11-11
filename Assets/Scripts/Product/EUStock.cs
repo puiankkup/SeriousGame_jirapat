@@ -31,8 +31,8 @@ public class EUStock
         bidPrice += increment;
         if (bidPrice < 0)
             bidPrice = 0;
-        else if (bidPrice > 20)
-            bidPrice = 20;
+        else if (bidPrice > 19)
+            bidPrice = 19;
 
         askPrice += increment;
         if (askPrice < 0)

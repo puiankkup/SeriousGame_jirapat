@@ -200,6 +200,18 @@ public class DialogManager : MonoBehaviour
     #endregion
 
     #region Religious Dialog
+    public void ToggleReligiousDialog(bool flag)
+    {
+        dialogs[8].gameObject.SetActive(flag);
+    }
+
+    public void ImmigrantsNotification(int id)
+    {
+        ToggleReligiousDialog(true);
+
+        string unitName = GameManager.instance.LandUnitData[id].unitName;
+        dialogs[8].NotifyAboutImmigrantsWaiting(unitName);
+    }
     #endregion
 
     #region Combat Dialog
