@@ -290,6 +290,9 @@ public class GameManager : MonoBehaviour
 
     public void ClearDarkFogAroundUnit(Unit unit)
     {
+        if (unit == null)
+            return;
+
         unit.CurHex.DiscoverHex();
 
         List<Hex> adjHexes = HexCalculator.GetHexAround(allHexes, unit.CurHex);

@@ -83,6 +83,9 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        if (uiMgr.InEurope)
+            return;
+
         transform.SetParent(iconParent);
         unitImage.raycastTarget = true;
     }
