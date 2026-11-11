@@ -213,6 +213,8 @@ public class Unit : MonoBehaviour, IPointerClickHandler
 
         if (faction == gameMgr.PlayerFaction)
             gameMgr.LeaveSeenFogAroundUnit(this);
+
+        gameMgr.ShowOtherLandUnits(this);
     }
 
     public virtual void StayOnHex(Hex targetHex)

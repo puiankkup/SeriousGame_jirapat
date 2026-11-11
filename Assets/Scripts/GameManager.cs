@@ -680,6 +680,24 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void ShowOtherLandUnits(Unit thisUnit)
+    {
+        if (thisUnit.CurHex == null)
+            return;
+
+        foreach (Unit other in thisUnit.CurHex.UnitsInHex)
+        {
+            if (other.UnitType == UnitType.Land && other.Faction == playerFaction)
+            {
+                if (other != thisUnit && (other.UnitStatus != UnitStatus.WorkInField && other.UnitStatus != UnitStatus.OnBoard))
+                {
+                    other.gameObject.SetActive(true);
+                    return;
+                }
+            }
+        }
+    }
+
     public void EuropePanel()
     {
         UIManager.instance.CheckEuropePanel();
