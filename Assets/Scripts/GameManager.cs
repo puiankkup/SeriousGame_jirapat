@@ -798,7 +798,9 @@ public class GameManager : MonoBehaviour
             hex.UnitsInHex.Remove(deadUnit);
 
         faction.Units.Remove(deadUnit);
-        Destroy(deadUnit.gameObject);
+
+        if (deadUnit.gameObject != null)
+            Destroy(deadUnit.gameObject);
     }
 
     private void ShowMilitaryResultDialog(Unit winner, Unit loser)
