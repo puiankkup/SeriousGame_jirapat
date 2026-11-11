@@ -655,6 +655,8 @@ public class GameManager : MonoBehaviour
         SelectPlayerFirstUnit();
         AccumulateStockAllTowns();
 
+        EuropeManager.instance.ConsumeEUStock();
+
         DialogManager.instance.ToggleAiMoveDialog(false);
     }
 

@@ -146,9 +146,18 @@ public class EuropeManager : MonoBehaviour
         shipsReachEurope.Clear();
     }
 
-    public void UpdateEuropePrice(int i, int increment)
+    public void UpdateEuropePrice(int i)
     {
-        europeStocks[i].UpdatePrice(increment);
+        int diffStock = europeStocks[i].Quantity - normalStock;
+        //Debug.Log($"Diff Stock-{i} = {diffStock}");
+
+        int diffPrice = diffStock % -100;
+        //Debug.Log($"Diff Price-{i} = {diffPrice}");
+
+        europeStocks[i].UpdatePrice(diffPrice);
+
+        if (diffPrice != 0)
+            DialogManager.instance.PriceChangeNotification(i, europeStocks[i].BidPrice);
     }
 
     public void AllowToGoToNewWorld(NavalUnit ship)
@@ -184,14 +193,12 @@ public class EuropeManager : MonoBehaviour
             landUnitsInEurope.Remove(unit);
     }
 
-    public void UpdatePrice(int id)
+    public void ConsumeEUStock()
     {
-        int diffStock = europeStocks[id].Quantity - normalStock;
-        Debug.Log($"Diff Stock-{id} = {diffStock}");
-
-        int diffPrice = diffStock % -100;
-        Debug.Log($"Diff Price-{id} = {diffPrice}");
-
-        europeStocks[id].UpdatePrice(diffPrice);
+        for (int i = 0; i < europeStocks.Length; i++)
+        {
+            europeStocks[i].UpdateQuantity(Random.Range(15, 50));
+            UpdateEuropePrice(i);
+        }
     }
 }

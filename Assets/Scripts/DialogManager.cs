@@ -187,6 +187,16 @@ public class DialogManager : MonoBehaviour
     {
         dialogs[7].gameObject.SetActive(flag);
     }
+
+    public void PriceChangeNotification(int id, int newPrice)
+    {
+        dialogs[7].gameObject.SetActive(true);
+
+        string productName = GameManager.instance.ProductData[id].productName;
+        string newPriceString = newPrice.ToString();
+
+        dialogs[7].PriceInEuropeChange(productName, newPriceString);
+    }
     #endregion
 
     #region Religious Dialog

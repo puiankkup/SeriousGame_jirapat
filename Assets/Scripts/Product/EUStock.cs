@@ -40,4 +40,11 @@ public class EUStock
         else if (askPrice > 20)
             askPrice = 20;
     }
+
+    public void UpdateQuantity(int increment)
+    {
+        quantity += increment;
+        if (quantity < 0)
+            quantity = 0;
+    }
 }

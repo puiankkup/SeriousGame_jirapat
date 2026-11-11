@@ -77,7 +77,7 @@ public class CargoSlot : MonoBehaviour, IDropHandler
 
             uiMgr.UpdateMoneyEuropeText();
 
-            EUMgr.UpdatePrice(stockDrag.Cargo.ProductID);
+            EUMgr.UpdateEuropePrice(stockDrag.Cargo.ProductID);
         }
         else
             uiMgr.UpdateCargoSlots(ship, uiMgr.CargoSlots);

@@ -73,7 +73,7 @@ public class StockSlot : MonoBehaviour, IDropHandler
 
             uiMgr.UpdateMoneyEuropeText();
 
-            EUMgr.UpdatePrice(productId);
+            EUMgr.UpdateEuropePrice(productId);
         }
         else
         {

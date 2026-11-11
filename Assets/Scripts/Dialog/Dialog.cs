@@ -231,4 +231,25 @@ public class Dialog : MonoBehaviour
         if (btnOkay != null)
             btnOkay.gameObject.SetActive(true);
     }
+
+    public void PriceInEuropeChange(string productName, string newPrice)
+    {
+        if (notiText != null)
+        {
+            notiText.text = 
+                $"<color=yellow>{productName}</color> price in Europe changes to <color=yellow>{newPrice}</color>.";
+        }
+
+        if (btnYes != null)
+            btnYes.gameObject.SetActive(false);
+
+        if (btnNo != null)
+            btnNo.gameObject.SetActive(false);
+
+        if (btnOkay != null)
+        {
+            btnOkay.gameObject.SetActive(true);
+            btnOkay.onClick.AddListener(() => dialogMgr.ToggleTradeDialog(false));
+        }
+    }
 }
