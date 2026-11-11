@@ -16,11 +16,7 @@ public class EUStock
 
     [SerializeField]
     private int quantity;
-    public int Quantity
-    {
-        get { return quantity; }
-        set { quantity = value; }
-    }
+    public int Quantity { get { return quantity; } set { quantity = value; } }
 
     public EUStock(int i, int bid, int ask, int q)
     {
@@ -35,9 +31,13 @@ public class EUStock
         bidPrice += increment;
         if (bidPrice < 0)
             bidPrice = 0;
+        else if (bidPrice > 20)
+            bidPrice = 20;
 
         askPrice += increment;
         if (askPrice < 0)
             askPrice = 0;
+        else if (askPrice > 20)
+            askPrice = 20;
     }
 }

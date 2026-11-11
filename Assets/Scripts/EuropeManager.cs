@@ -29,6 +29,8 @@ public class EuropeManager : MonoBehaviour
     private List<LandUnit> landUnitsInEurope; //people waiting at the port
     public List<LandUnit> LandUnitsInEurope { get { return landUnitsInEurope; } set { landUnitsInEurope = value; } }
 
+    private int normalStock = 500;
+
     public static EuropeManager instance;
 
     void Awake()
@@ -57,7 +59,7 @@ public class EuropeManager : MonoBehaviour
             europeStocks[i] =
                 new EUStock(i,
                 gameMgr.ProductData[i].startBid, gameMgr.ProductData[i].startAsk,
-                500);
+                normalStock);
         }
     }
 
@@ -180,5 +182,16 @@ public class EuropeManager : MonoBehaviour
 
         foreach (LandUnit unit in unitsToRemove)
             landUnitsInEurope.Remove(unit);
+    }
+
+    public void UpdatePrice(int id)
+    {
+        int diffStock = europeStocks[id].Quantity - normalStock;
+        Debug.Log($"Diff Stock-{id} = {diffStock}");
+
+        int diffPrice = diffStock % -100;
+        Debug.Log($"Diff Price-{id} = {diffPrice}");
+
+        europeStocks[id].UpdatePrice(diffPrice);
     }
 }

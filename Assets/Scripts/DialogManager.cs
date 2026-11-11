@@ -94,6 +94,12 @@ public class DialogManager : MonoBehaviour
             GameManager.instance.CurUnit.AttackUnit(defender.CurHex, defender);
         }
     }
+
+    public void ShowArmyCombatResult(Unit winner, Unit loser)
+    {
+        dialogs[2].gameObject.SetActive(true);
+        dialogs[2].DialogCombatResultInit(winner, loser);
+    }
     #endregion
 
     #region Foreign Dialog
@@ -132,6 +138,21 @@ public class DialogManager : MonoBehaviour
     }
     #endregion
 
+    #region King Dialog
+    public void ToggleKingDialog(bool flag)
+    {
+        dialogs[5].gameObject.SetActive(flag);
+    }
+
+    public void ShowFirstKingQuestDialogText()
+    {
+        ToggleKingDialog(true);
+        string text = "Establish few colonies and sell these raw materials to our market: <color=yellow>Sugar</color>," +
+            " <color=yellow>Tobacco</color> and <color=yellow>Cotton</color>.";
+        dialogs[5].ShowNotiText(text);
+    }
+    #endregion
+
     #region Colony Dialog
     public void ToggleColonyDialog(bool flag)
     {
@@ -161,19 +182,14 @@ public class DialogManager : MonoBehaviour
     }
     #endregion
 
-    #region King Dialog
-    public void ToggleKingDialog(bool flag)
+    #region Trade Dialog
+    public void ToggleTradeDialog(bool flag)
     {
-        dialogs[5].gameObject.SetActive(flag);
+        dialogs[7].gameObject.SetActive(flag);
     }
+    #endregion
 
-    public void ShowFirstKingQuestDialogText()
-    {
-        ToggleKingDialog(true);
-        string text = "Establish few colonies and sell these raw materials to our market: <color=yellow>Sugar</color>," +
-            " <color=yellow>Tobacco</color> and <color=yellow>Cotton</color>.";
-        dialogs[5].ShowNotiText(text);
-    }
+    #region Religious Dialog
     #endregion
 
     #region Combat Dialog

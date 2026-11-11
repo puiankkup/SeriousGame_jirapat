@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -75,6 +76,8 @@ public class CargoSlot : MonoBehaviour, IDropHandler
                 stockDrag.Cargo.Quantity * EUMgr.EuropeStocks[stockDrag.Cargo.ProductID].AskPrice;
 
             uiMgr.UpdateMoneyEuropeText();
+
+            EUMgr.UpdatePrice(stockDrag.Cargo.ProductID);
         }
         else
             uiMgr.UpdateCargoSlots(ship, uiMgr.CargoSlots);

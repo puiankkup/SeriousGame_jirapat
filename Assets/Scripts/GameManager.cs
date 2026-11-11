@@ -808,7 +808,7 @@ public class GameManager : MonoBehaviour
             if (playerUnit.UnitType == UnitType.Naval)
                 DialogManager.instance.ShowNavalCombatResult(winner, loser);
             else
-                DialogManager.instance.ShowScoutCombatResult(winner, loser);
+                DialogManager.instance.ShowArmyCombatResult(winner, loser);
         }
         else
             DialogManager.instance.ShowScoutCombatResult(winner, loser);

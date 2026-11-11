@@ -57,10 +57,12 @@ public class Dialog : MonoBehaviour
     [SerializeField]
     private TMP_Text[] defenderStrText;
 
+    private DialogManager dialogMgr;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        dialogMgr = DialogManager.instance;
     }
 
     // Update is called once per frame
@@ -109,7 +111,10 @@ public class Dialog : MonoBehaviour
             btnNo.gameObject.SetActive(false);
 
         if (btnOkay != null)
+        {
             btnOkay.gameObject.SetActive(true);
+            btnOkay.onClick.AddListener(() => dialogMgr.ToggleArmyDialog(false));
+        }
     }
 
     public void DialogFactionIntroInit(Faction faction)
@@ -178,7 +183,10 @@ public class Dialog : MonoBehaviour
             btnNo.gameObject.SetActive(false);
 
         if (btnOkay != null)
+        {
             btnOkay.gameObject.SetActive(true);
+            btnOkay.onClick.AddListener(() => dialogMgr.AttackAfterDeclareWar());
+        }
     }
 
     public void ToDeclareWarQuestion(Faction faction)
