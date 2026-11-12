@@ -127,6 +127,9 @@ public class GameManager : MonoBehaviour
     private bool foundNewLand = false; //has player found a new world?
     public bool FoundNewLand { get { return foundNewLand; } set { foundNewLand = value; } }
 
+    private bool firstTimeMakeLandfall = false;
+    public bool FirstTimeMakeLandfall { get { return firstTimeMakeLandfall; } set { firstTimeMakeLandfall = value; } }
+
     public static GameManager instance;
 
     void Awake()
@@ -1096,5 +1099,26 @@ public class GameManager : MonoBehaviour
     public bool CheckIfHexAroundHasLand(Hex hex)
     {
         return HexCalculator.CheckIfHexAroundHasLand(allHexes, hex);
+    }
+
+    public void CheckIfFoundNewLand(Hex hex)
+    {
+        if (foundNewLand == false)
+        {
+            if (CheckIfHexAroundHasLand(hex))
+            {
+                DialogManager.instance.ToggleNewLandEvent(true);
+                foundNewLand = true;
+            }
+        }
+    }
+
+    public void CheckIfFirstTimeMakeLandfall(Hex hex)
+    {
+        if (firstTimeMakeLandfall == false && hex.HexType != HexType.Ocean)
+        {
+            DialogManager.instance.ToggleMakeLandfallEvent(true);
+            firstTimeMakeLandfall = true;
+        }
     }
 }

@@ -139,6 +139,12 @@ public class DialogManager : MonoBehaviour
         dialogs[4].gameObject.SetActive(true);
         dialogs[4].DialogCombatResultInit(winner, loser);
     }
+
+    public void ShowScoutToMakeLandFall()
+    {
+        dialogs[4].gameObject.SetActive(true);
+        dialogs[4].NotifyAboutMakingLandFall();
+    }
     #endregion
 
     #region King Dialog
@@ -233,6 +239,11 @@ public class DialogManager : MonoBehaviour
     public void ToggleNewLandEvent(bool flag)
     {
         eventPanels[0].SetActive(flag);
+    }
+
+    public void ToggleMakeLandfallEvent(bool flag)
+    {
+        eventPanels[1].SetActive(flag);
     }
     #endregion
 }
