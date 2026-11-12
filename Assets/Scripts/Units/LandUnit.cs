@@ -231,7 +231,8 @@ public class LandUnit : Unit
 
         gameMgr.CheckUnmetFaction(this);
 
-        gameMgr.CheckIfFirstTimeMakeLandfall(hex);
+        if (faction == gameMgr.PlayerFaction)
+            gameMgr.CheckIfFirstTimeMakeLandfall(curHex);
 
         if (hex.HexType != HexType.Ocean)
             return; //after this will be boarding ship process

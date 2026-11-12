@@ -299,6 +299,9 @@ public class GameManager : MonoBehaviour
         if (unit == null)
             return;
 
+        if (unit.CurHex == null)
+            return;
+
         unit.CurHex.DiscoverHex();
 
         List<Hex> adjHexes = HexCalculator.GetHexAround(allHexes, unit.CurHex);

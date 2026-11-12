@@ -189,6 +189,12 @@ public class DialogManager : MonoBehaviour
         string text = $"You can't build a settlement next to another settlement or village.";
         dialogs[6].ShowNotiText(text);
     }
+
+    public void ShowColonyNotifyBuildSettlement()
+    {
+        ToggleColonyDialog(true);
+        dialogs[6].NotifyAboutBuildingSettlement();
+    }
     #endregion
 
     #region Trade Dialog
