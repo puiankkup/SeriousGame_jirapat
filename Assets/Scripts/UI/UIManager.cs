@@ -268,14 +268,28 @@ public class UIManager : MonoBehaviour
 
     public void SetupCurrentTown(Hex curHex, Hex[] aroundHexes)
     {
+        //Terrain
         SetupHexSlots(curHex, aroundHexes);
+
+        //Check passenger units arrived
+        CheckShipArriveWithPassenger(curHex);
+
+        //Available Workers
         SetupUnitDragOutsideTown(curHex);
+
+        //Working Workers
         SetupUnitDragWorkingInTerrain();
         SetupYieldInTerrain();
+
+        //Town Info
         UpdateTotalFoodIcons();
         SetupStockSlots(curHex);
+
+        //Ship
         SetupShipsInPort(curHex);
         SetupShipsCargoSlot(curHex);
+
+        //Text
         UpdateMoneyText();
     }
 
