@@ -12113,7 +12113,11 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 3375397606671515731
+    - rid: 3375397606671515731
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
@@ -20734,7 +20738,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4278193724
-  m_fontColor: {r: 0.23584908, g: 0.053520612, b: 0, a: 1}
+  m_fontColor: {r: 0.018248467, g: 0.8792453, b: 0.49241185, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -21585,7 +21589,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 5fbd5476ed8751748b4d5412a322b167, type: 3}
+  m_Sprite: {fileID: -1107157376316953424, guid: d2e16577117eb5e40add025f4326d7ee, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -36203,7 +36207,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4278201273
-  m_fontColor: {r: 0.7264151, g: 0.16949686, b: 0, a: 1}
+  m_fontColor: {r: 0.0137770595, g: 0.4867924, b: 0.4556575, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -38079,7 +38083,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 5b12065eb6e48b14eb0c5a0b780cf598, type: 3}
+  m_Sprite: {fileID: -4815521364618951286, guid: 4e9aef9ff0b646a4c96ed349670fd393, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
