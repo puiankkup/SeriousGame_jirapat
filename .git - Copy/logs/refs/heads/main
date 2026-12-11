@@ -1,0 +1,69 @@
+05c10388d2bac1b9b097ebfd13cd53a556192e50 7dadfa3b246a6c9abc64ecc2671a8946a94221cc jirameshyui <jiramesh1979@gmail.com> 1790674376 +0700	commit: Yield#1
+7dadfa3b246a6c9abc64ecc2671a8946a94221cc 48ae764cefb3c9ce7029c97720374debc32ed5e7 jirameshyui <jiramesh1979@gmail.com> 1790680034 +0700	commit: Yield#2
+48ae764cefb3c9ce7029c97720374debc32ed5e7 3f9c4249c193a38e3d42ff4ac55b04cc9f9e2f37 jirameshyui <jiramesh1979@gmail.com> 1790685002 +0700	commit: Yield#3
+3f9c4249c193a38e3d42ff4ac55b04cc9f9e2f37 efe0a389e4ad2648c5296c90dd6cb0b9adec9cd7 jirameshyui <jiramesh1979@gmail.com> 1790686566 +0700	commit: Finish Week#7
+efe0a389e4ad2648c5296c90dd6cb0b9adec9cd7 d2c1b065798282f2b985ebc53fbfcb7f125e950e jirameshyui <jiramesh1979@gmail.com> 1790759768 +0700	commit: Main Menu UI
+d2c1b065798282f2b985ebc53fbfcb7f125e950e 1e85d402e8b19224ed248ff3608b14ab3b54792a jirameshyui <jiramesh1979@gmail.com> 1790773460 +0700	commit: Finish Select Nation
+1e85d402e8b19224ed248ff3608b14ab3b54792a 1508830da3dc483ccf165d04a5bd7675c76298ba jirameshyui <jiramesh1979@gmail.com> 1790937434 +0700	commit: Accumulate Stocks
+1508830da3dc483ccf165d04a5bd7675c76298ba c50f2e2eddd0ad4c2bd2912d6d1e59f787a5fa21 jirameshyui <jiramesh1979@gmail.com> 1790937502 +0700	commit: Update Map01.unity
+c50f2e2eddd0ad4c2bd2912d6d1e59f787a5fa21 242c74289646cbb05a7313cc4a881d947cae9961 jirameshyui <jiramesh1979@gmail.com> 1790939273 +0700	commit: All Product SO
+242c74289646cbb05a7313cc4a881d947cae9961 8258dec2ceda04c66456bf72196d394e5ff7beae jirameshyui <jiramesh1979@gmail.com> 1790942252 +0700	commit: Can Port Ship
+8258dec2ceda04c66456bf72196d394e5ff7beae 15a31157af756ef5868bf7a7f04f5b0e7648b1af jirameshyui <jiramesh1979@gmail.com> 1790943154 +0700	commit: Show correct Cargo Slot
+15a31157af756ef5868bf7a7f04f5b0e7648b1af 010aa4f70da09677aaa0e1419a2dde7867b9d2a1 jirameshyui <jiramesh1979@gmail.com> 1790945590 +0700	commit: Finish Week 9
+010aa4f70da09677aaa0e1419a2dde7867b9d2a1 623784e414d170060dfdae76371831b620d79687 jirameshyui <jiramesh1979@gmail.com> 1790946179 +0700	commit: Finish Week#9
+623784e414d170060dfdae76371831b620d79687 399a95e8deb99c660b3098aa2e38c845246aa00d jirameshyui <jiramesh1979@gmail.com> 1790946936 +0700	commit: Finish Week #9
+399a95e8deb99c660b3098aa2e38c845246aa00d 0d7949b3e486b2dd10c2f713665eb3914a20dc46 jirameshyui <jiramesh1979@gmail.com> 1791227999 +0700	commit: Change to Unity New Version
+0d7949b3e486b2dd10c2f713665eb3914a20dc46 f164eeb10fd33c4f6274a7add5aa8fb42cbb4e78 jirameshyui <jiramesh1979@gmail.com> 1792110470 +0700	commit: CargoDrag
+f164eeb10fd33c4f6274a7add5aa8fb42cbb4e78 35434f27a47a2c83b9fb3ffe5f8449ccb1932513 jirameshyui <jiramesh1979@gmail.com> 1792114154 +0700	commit: Europe#1
+35434f27a47a2c83b9fb3ffe5f8449ccb1932513 b8a4df0314adbdadb3ffd66c3f2402f7cc9fd9c9 jirameshyui <jiramesh1979@gmail.com> 1792114495 +0700	commit: Update Map01.unity
+b8a4df0314adbdadb3ffd66c3f2402f7cc9fd9c9 28318caf2a978defd3739ee3705137e1dc35adea jirameshyui <jiramesh1979@gmail.com> 1792119278 +0700	commit: Finish Week 10
+28318caf2a978defd3739ee3705137e1dc35adea 8359e6ae7e5592df10461372659aefdefe9d498a jirameshyui <jiramesh1979@gmail.com> 1792485846 +0700	commit: Sell to Europe
+8359e6ae7e5592df10461372659aefdefe9d498a dbb356332844220a4dcc30d7c2c59c694e55c8ab jirameshyui <jiramesh1979@gmail.com> 1792486289 +0700	commit: Update Faction.cs
+dbb356332844220a4dcc30d7c2c59c694e55c8ab b85e1f111ea5473e6059a4a72425f023412b8c6c jirameshyui <jiramesh1979@gmail.com> 1792490041 +0700	commit: Finish Week 11
+b85e1f111ea5473e6059a4a72425f023412b8c6c b41e18949fda139c861ff32b84473a388e98c521 jirameshyui <jiramesh1979@gmail.com> 1792555379 +0700	commit: Finish Combat System
+b41e18949fda139c861ff32b84473a388e98c521 d8a5771a7e806006923b710239f446a7b3338e89 jirameshyui <jiramesh1979@gmail.com> 1792558312 +0700	commit: ColonyDialog
+d8a5771a7e806006923b710239f446a7b3338e89 436f903f74b015a596e0d6fd8e09d8fd70a4016f jirameshyui <jiramesh1979@gmail.com> 1792559822 +0700	commit: Finish Week 12
+436f903f74b015a596e0d6fd8e09d8fd70a4016f a4bf50539ce17c1d595f41efa3574a88127d20ed jirameshyui <jiramesh1979@gmail.com> 1792655437 +0700	commit: Finish Purchase Naval Units
+a4bf50539ce17c1d595f41efa3574a88127d20ed 6a6ef1b4995fd1153bc03335143151e4fcf63c24 jirameshyui <jiramesh1979@gmail.com> 1792665587 +0700	commit: Finish Train Units
+6a6ef1b4995fd1153bc03335143151e4fcf63c24 c41a3ae53a338b02e2ed7251ef1989e65515af24 jirameshyui <jiramesh1979@gmail.com> 1792725109 +0700	commit: Finish Passenger From EU
+c41a3ae53a338b02e2ed7251ef1989e65515af24 efb7026d6238bb6d0c219ebcfc7df8f89241a260 jirameshyui <jiramesh1979@gmail.com> 1792726025 +0700	commit: Finish AI auto movement
+efb7026d6238bb6d0c219ebcfc7df8f89241a260 9d054e781e3152fa5784e9cdd96dda7231ff3375 jirameshyui <jiramesh1979@gmail.com> 1792994106 +0700	commit: Select Nation (Adding more steps)
+9d054e781e3152fa5784e9cdd96dda7231ff3375 7da0edd0d6b4e2b0e417247cae1f7ca7e9ab5b5b jirameshyui <jiramesh1979@gmail.com> 1792995573 +0700	commit: Update StockSlot.cs
+7da0edd0d6b4e2b0e417247cae1f7ca7e9ab5b5b 98e5ceadf49a64ec79efa10933a44f86c03b1f52 jirameshyui <jiramesh1979@gmail.com> 1792996404 +0700	commit: Fix Bug
+98e5ceadf49a64ec79efa10933a44f86c03b1f52 410d369c26516012104b763d9a8725e8bd17c7bd jirameshyui <jiramesh1979@gmail.com> 1792997355 +0700	commit: Add Native Leaders
+410d369c26516012104b763d9a8725e8bd17c7bd 1ad71adb83c55462c70307c2b1643d6fd536924f jirameshyui <jiramesh1979@gmail.com> 1792997574 +0700	commit: Update Map01.unity
+1ad71adb83c55462c70307c2b1643d6fd536924f 2d3e2b8613f1e4d9c6cd89df97e1d9a57e8a984c jirameshyui <jiramesh1979@gmail.com> 1792998178 +0700	commit: Update Map01.unity
+2d3e2b8613f1e4d9c6cd89df97e1d9a57e8a984c 65e038dffe7c1388f0d17578078c318e1bf0978e jirameshyui <jiramesh1979@gmail.com> 1792998544 +0700	commit: FixNaming
+65e038dffe7c1388f0d17578078c318e1bf0978e cb095c2f72647491b6b0ec4f5e1a36bfb9e0b5af jirameshyui <jiramesh1979@gmail.com> 1793002274 +0700	commit: AI Move Dialog
+cb095c2f72647491b6b0ec4f5e1a36bfb9e0b5af 84a3afd4c69e8290a323a90a8b9745e89ca5b3d7 jirameshyui <jiramesh1979@gmail.com> 1793358926 +0700	commit: Fix Bug **Native don't contact**
+84a3afd4c69e8290a323a90a8b9745e89ca5b3d7 e62668529c5c78a64d10e51fac8e7b946c9a2c04 jirameshyui <jiramesh1979@gmail.com> 1793360147 +0700	commit: Update GameManager.cs
+e62668529c5c78a64d10e51fac8e7b946c9a2c04 3452449c39159ceb7d1b0c9595b876d025d1f30b jirameshyui <jiramesh1979@gmail.com> 1793602518 +0700	commit: Expert x2 Yield
+3452449c39159ceb7d1b0c9595b876d025d1f30b a71b14cc99b3e0236543d00973dee1f8bf4d02b9 jirameshyui <jiramesh1979@gmail.com> 1793786589 +0700	commit: Status Icon
+a71b14cc99b3e0236543d00973dee1f8bf4d02b9 20be346bf68541da87c2f5c5bda985426ce6f873 jirameshyui <jiramesh1979@gmail.com> 1793893114 +0700	commit: Attack faction at peace and showing question
+20be346bf68541da87c2f5c5bda985426ce6f873 9e23f39673a84411308c8c34006c596de88f72fc jirameshyui <jiramesh1979@gmail.com> 1793952333 +0700	commit: Update Typo
+9e23f39673a84411308c8c34006c596de88f72fc 7050080af09c33b08219e791a9d78f663e3dae93 jirameshyui <jiramesh1979@gmail.com> 1793954561 +0700	commit: Fix Bug Click on Hex but not Attack
+7050080af09c33b08219e791a9d78f663e3dae93 41e57cf91695a45d15b035b53a5e18baf19683f5 jirameshyui <jiramesh1979@gmail.com> 1794226211 +0700	commit: Fix Bug
+41e57cf91695a45d15b035b53a5e18baf19683f5 f1ad878e9fb7f3cde7ff0cbebbde7bb59db9b688 jirameshyui <jiramesh1979@gmail.com> 1794230610 +0700	commit: Change PNGs
+f1ad878e9fb7f3cde7ff0cbebbde7bb59db9b688 08b033aedd1e061dc258aa1fdd4055dbf7f9c6bf jirameshyui <jiramesh1979@gmail.com> 1794230941 +0700	commit: Fix PNGs
+08b033aedd1e061dc258aa1fdd4055dbf7f9c6bf 1058248e0cf7cf1163d882d6d0a18007c30642da jirameshyui <jiramesh1979@gmail.com> 1794231434 +0700	commit: New Cover
+1058248e0cf7cf1163d882d6d0a18007c30642da 6f0b03824c1143fb826585d27d024ae0fac81672 jirameshyui <jiramesh1979@gmail.com> 1794231788 +0700	commit: Update ProjectAuditorSettings.asset
+6f0b03824c1143fb826585d27d024ae0fac81672 6b4f285ad21caacbf5260b68e829ea6e5527a4d9 jirameshyui <jiramesh1979@gmail.com> 1794303751 +0700	commit: AI Attack player if not at peace
+6b4f285ad21caacbf5260b68e829ea6e5527a4d9 bf82366af63b3d25b2b6f4862aac4b15a6390f4b jirameshyui <jiramesh1979@gmail.com> 1794336868 +0700	commit: Change PNGs
+bf82366af63b3d25b2b6f4862aac4b15a6390f4b 8731d3c9bb6168e240cb6be54e30093b005a56ff jirameshyui <jiramesh1979@gmail.com> 1794338298 +0700	commit: Chief PNGs
+8731d3c9bb6168e240cb6be54e30093b005a56ff 0265363cf5721d6b735aee02ca2fdfe2a0a4823c jirameshyui <jiramesh1979@gmail.com> 1794380433 +0700	commit: Change Leaders
+0265363cf5721d6b735aee02ca2fdfe2a0a4823c bf94f7cf37e4a6b68b93da24ae10746e3859926e jirameshyui <jiramesh1979@gmail.com> 1794384300 +0700	commit: Update Trade Dialog and Army Dialog
+bf94f7cf37e4a6b68b93da24ae10746e3859926e 0e71449bc9ddab17f11cdca379df2d3c96d50ed7 jirameshyui <jiramesh1979@gmail.com> 1794387420 +0700	commit: EU Price Change Finish
+0e71449bc9ddab17f11cdca379df2d3c96d50ed7 1cfdc7f499e2f32a6a036c1bf74d0d807402859e jirameshyui <jiramesh1979@gmail.com> 1794387795 +0700	commit: Update GameManager.cs
+1cfdc7f499e2f32a6a036c1bf74d0d807402859e 898432a86d7accf6538ec399240cceadc0376d7a jirameshyui <jiramesh1979@gmail.com> 1794387993 +0700	commit: Update GameManager.cs
+898432a86d7accf6538ec399240cceadc0376d7a 69cab5283b2cebf74e61ac83899643f2ce3a3b9a jirameshyui <jiramesh1979@gmail.com> 1794392028 +0700	commit: Finish Religious Unrest
+69cab5283b2cebf74e61ac83899643f2ce3a3b9a 3a071a3be40a9db03daef86958ec9cb2e84ae82c jirameshyui <jiramesh1979@gmail.com> 1794392082 +0700	commit: Update EuropeManager.cs
+3a071a3be40a9db03daef86958ec9cb2e84ae82c 1cafbff6f653bc7a4e0efc28e0740dd382a52bfe jirameshyui <jiramesh1979@gmail.com> 1794429882 +0700	commit: Fix Bug
+1cafbff6f653bc7a4e0efc28e0740dd382a52bfe dc0b30d0b8b3422fdf8e4b2a0beea9feb82ca612 jirameshyui <jiramesh1979@gmail.com> 1794429984 +0700	commit: Fix Bug
+dc0b30d0b8b3422fdf8e4b2a0beea9feb82ca612 f809cc4004abb90e30ef354b4b8764ee2f89b862 jirameshyui <jiramesh1979@gmail.com> 1794430815 +0700	commit: Fix Bug
+f809cc4004abb90e30ef354b4b8764ee2f89b862 c0cdd3eb614da448d741f4d4bd3a0c2b062d782f jirameshyui <jiramesh1979@gmail.com> 1794432182 +0700	commit: Fix Bug
+c0cdd3eb614da448d741f4d4bd3a0c2b062d782f 8889d39b7dea6afd90a86b0a6739b37018704c5a jirameshyui <jiramesh1979@gmail.com> 1794433543 +0700	commit: Land Ho
+8889d39b7dea6afd90a86b0a6739b37018704c5a a5bc1c608e5896e53dbc8cb49ac7267ec208d204 jirameshyui <jiramesh1979@gmail.com> 1794482609 +0700	commit: First Make LandFall Event
+a5bc1c608e5896e53dbc8cb49ac7267ec208d204 a7547150b3301db1ee336fa2f4c6d6f5623461f4 jirameshyui <jiramesh1979@gmail.com> 1794484531 +0700	commit: Finish ColonyToBuildSettlementNotification
+a7547150b3301db1ee336fa2f4c6d6f5623461f4 1a5c59306a737b90a26177bbef0943b459e65b4e jirameshyui <jiramesh1979@gmail.com> 1794484858 +0700	commit: Update EuropeManager.cs
+1a5c59306a737b90a26177bbef0943b459e65b4e 5a5316e1e7b9d129b7bc6c856fbea78b999a7bf6 jirameshyui <jiramesh1979@gmail.com> 1794560845 +0700	commit: Fix Bug
+5a5316e1e7b9d129b7bc6c856fbea78b999a7bf6 d3d9cab5d719b6b18d86c8361828e5d00cb8d0b7 JirapatDeesara <puiankkup@gmail.com> 1797030267 +0700	commit: MainMenuUI
