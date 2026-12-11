@@ -10,13 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 429d88d3deb48ff488420610fa895bd1, type: 3}
-  m_Name: Sioux
+  m_Name: Tupiniquim
   m_EditorClassIdentifier: Assembly-CSharp::FactionData
-  nation: 5
+  nation: 7
   isEuropean: 0
-  flagIcon: {fileID: 21300000, guid: b69fd00f124cf6946a4a5fe5f35ee6db, type: 3}
-  shieldIcon: {fileID: 21300000, guid: 908bac841be8e9744a8c2d645ea63db0, type: 3}
-  unitIcon: {fileID: 0}
-  townIcon: {fileID: 21300000, guid: 821d3783d7f72ab468a1a88c7538064f, type: 3}
-  isTropicalNatives: 0
-  leaderSprite: {fileID: 21300000, guid: 9f46846ce0b912341915cec03d11fc51, type: 3}
+  flagIcon: {fileID: 2474300917547218468, guid: 502118e80a8081e499b720ab266b0f38, type: 3}
+  shieldIcon: {fileID: 21300000, guid: 8ab705833d893fa4ebfd8a59591f081e, type: 3}
+  unitIcon: {fileID: 2108994989157207516, guid: f190614e30073e74f8d49fe1e68ce64f, type: 3}
+  townIcon: {fileID: -5736288489916755435, guid: ae1d499436ea98b4ba0dc744432ece53, type: 3}
+  isTropicalNatives: 1

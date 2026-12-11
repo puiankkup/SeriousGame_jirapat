@@ -18,6 +18,5 @@ MonoBehaviour:
   movePointMax: 4
   visualRange: 1
   shipIcon: {fileID: 1560211942588333877, guid: 008eb7965eb4ef24a8dbd12f08694cd4, type: 3}
-  armed: 0
+  armed: 1
   cargoHoldNum: 2
-  price: 1000

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System.Collections.Generic;
 
 public enum Nation
@@ -8,14 +8,16 @@ public enum Nation
     Spain,
     Netherland,
     Portugal,
-    Sioux,
-    Tupi,
-    Iroquois,
-    Apache,
-    Aztec,
-    Huron,
-    Maya,
-    Inca
+    Powhatan, // Checked -
+    Tupinambá,//Checked -
+    Tupiniquim, //checked -
+    Iroquois, //Checked -
+   // Apache,
+    Aztec, //Checcked - P
+    Huron, // Checked - P
+    Maya, // Checked -
+   // Inca,
+    Lenape, //checked -
 }
 
 public class Faction : MonoBehaviour

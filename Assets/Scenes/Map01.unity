@@ -204,7 +204,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1616515148721791725, guid: 563d3996364e6d345961e6141b1a93f2, type: 3}
       propertyPath: m_Name
-      value: Tupi
+      value: Tupiniquim
       objectReference: {fileID: 0}
     - target: {fileID: 4754899754423875794, guid: 563d3996364e6d345961e6141b1a93f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10842,9 +10842,9 @@ Transform:
   - {fileID: 1658390526}
   - {fileID: 1473725905}
   - {fileID: 1315161664}
+  - {fileID: 1769596141}
   - {fileID: 9545641}
   - {fileID: 1779489638}
-  - {fileID: 1769596141}
   - {fileID: 2119572825}
   - {fileID: 327099014}
   - {fileID: 1789737199}
@@ -23643,7 +23643,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1616515148721791725, guid: 563d3996364e6d345961e6141b1a93f2, type: 3}
       propertyPath: m_Name
-      value: Sioux
+      value: Powhatan
       objectReference: {fileID: 0}
     - target: {fileID: 4754899754423875794, guid: 563d3996364e6d345961e6141b1a93f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -31793,7 +31793,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1616515148721791725, guid: 563d3996364e6d345961e6141b1a93f2, type: 3}
       propertyPath: m_Name
-      value: Apache
+      value: "Tupinamb\xE1"
       objectReference: {fileID: 0}
     - target: {fileID: 4754899754423875794, guid: 563d3996364e6d345961e6141b1a93f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -34019,7 +34019,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f09dcfbc7ce8142468ffe391c9431ce8, type: 2}
   - {fileID: 11400000, guid: 54fcc94b89c11434dac7a23720b68bc0, type: 2}
   - {fileID: 11400000, guid: bdff181629c5e674bbc2bf77050742cc, type: 2}
-  - {fileID: 11400000, guid: aed38cd84fa7f444ebdc251ebef912ef, type: 2}
+  - {fileID: 11400000, guid: a5bf131dc0929144d868eb3e02a5ab06, type: 2}
   - {fileID: 11400000, guid: e51c4eeb8e22f6349a1caf897e76716c, type: 2}
   - {fileID: 11400000, guid: 123bc22bd81f4cb499cfc3273bbfe287, type: 2}
   - {fileID: 11400000, guid: a02c27e2dae56794d9520e6a18f20d0a, type: 2}
@@ -38111,7 +38111,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1616515148721791725, guid: 563d3996364e6d345961e6141b1a93f2, type: 3}
       propertyPath: m_Name
-      value: Inca
+      value: Lenape
       objectReference: {fileID: 0}
     - target: {fileID: 4754899754423875794, guid: 563d3996364e6d345961e6141b1a93f2, type: 3}
       propertyPath: m_LocalPosition.x
